@@ -20,7 +20,8 @@
 | `control` 连不上 daemon | 启动 `nb1 server --devices DEVICE_SERIAL`，或明确选 `control --direct run`；不会自动启动或回退 USB。 |
 | 没有设备 | 用 `nb1 list` 检查连接和原生访问；`control devices` 读取 daemon 已配置的缓存，不是新 USB 扫描。 |
 | 配置了多只设备 | 显式指定序列号，或用 CLI 按序列号选择第一只缓存在线设备。HTTP 和 MCP 见 [Trigger 与默认设备](trigger-routing.zh-CN.md)。 |
-| Workbench 播放不可用 | v0.1.4 会在 Play 旁说明未就绪理由。刷新或明确选择在线目标；缺失目标会保留，不静默替换。未知 Job 应查询原 ID，不能重播。 |
+| `423 playback_suppressed` | 用 `nb1 playback status` 查看[时段或临时覆盖](playback-policy.zh-CN.md)。daemon 没有创建 Job。恢复允许后如仍需要播放，再主动发起新请求。 |
+| Workbench 播放不可用 | v0.1.5 会在 Play 旁说明未就绪理由。刷新或明确选择在线目标；缺失目标会保留，不静默替换。未知 Job 应查询原 ID，不能重播。 |
 | 设备忙 | 让当前拥有者释放，包括独立 WebHID 网页／扩展；不要删除活跃锁来强行访问。 |
 | 端口已占用 | 查看现有 server，或同时选择新 `--listen` 与客户端 `--endpoint`。 |
 | 提交超时 | 保留原 endpoint 与 Job ID，先查询原任务，不自动替换或重新播放。 |
@@ -37,7 +38,7 @@
 
 ## 正式软件与硬件证据
 
-v0.1.4 由同一个程序提供 CLI、daemon、MCP 与内嵌工作台；新增每设备排队／抢占、只读 API 欢迎页和受保护的 MK2 Flash 预设重置。预编译下载支持 macOS 15 或更新版本、Linux glibc 2.38 或更新版本、Windows x64。[获取 v0.1.4](https://github.com/b1ug/nb1/releases/tag/v0.1.4) · [五平台构建与发布](https://github.com/b1ug/nb1/actions/runs/44899127748)。双设备 Action／Sequence 真机记录保留在原 v0.1.3 条目中；这不是 v0.1.4 的新光学校准或实物资格。[历史双设备记录](changelog.zh-CN.md#release-v013)。
+nb1 v0.1.5 的 CLI、daemon、MCP 与内嵌工作台支持 macOS 15 及以上版本、使用 glibc 2.38 及以上版本的 Linux 和 Windows x64。[五平台构建](https://github.com/b1ug/nb1/actions/runs/51392311651/attempts/4)验证了解包后的程序与离线服务。[下载 v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5)。[历史双设备记录](changelog.zh-CN.md#release-v013)仅覆盖当时的 v0.1.3 环境。此次 v0.1.5 验证未测试真实灯光。
 
 以下表格保留旧版本 v0.1.2 的独立验证结果。
 

@@ -1,6 +1,6 @@
 # Trigger routing and default devices
 
-With nb1 v0.1.4, callers can name a Trigger and let the daemon select its configured lamp. Omit `serial` to use the configured default, or supply one to target a particular lamp. Each device has its own scheduler; playback defaults to reject, with optional queue and preempt policies.
+With nb1 v0.1.5, callers can name a Trigger and let the daemon select its configured lamp. Omit `serial` to use the configured default, or supply one to target a particular lamp. Each device has its own scheduler; playback defaults to reject, with optional queue and preempt policies.
 
 ## Choose the target
 

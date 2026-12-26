@@ -2,11 +2,13 @@
 
 [English](overview.md)
 
-[nb1 v0.1.4](https://github.com/b1ug/nb1/releases/tag/v0.1.4) 把 CLI、可选本地 daemon、HTTP API 与双语 Nightlab 调试器放在同一个程序里。可以共用 server，也可以显式直连；安装不会暗中启动服务，客户端也不会静默切换 USB。
+[nb1 v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5) 把 CLI、可选本地 daemon、HTTP API 与双语 Nightlab 调试器放在同一个程序里。可以共用 server，也可以显式直连；安装不会暗中启动服务，客户端也不会静默切换 USB。
 
 ## 从这里开始
 
 先看[安装](install.zh-CN.md)与[第一次亮灯](getting-started.zh-CN.md)，再看[API 字段与错误](api-v1.zh-CN.md)、[共同术语](api-v1-terminology.zh-CN.md)、[MCP 与 Skill](agents.zh-CN.md)、可选[通知](agent-notifications.zh-CN.md)及[支持范围](support.zh-CN.md)。独立[浏览器工具](browser.zh-CN.md)保持自己的候选版本、设备权限和生命周期。
+
+[播放时段](playback-policy.zh-CN.md)适用于 daemon 的新请求。用 `nb1 playback status` 查看当前决策。
 
 ## 表达意图，或创作每一步
 

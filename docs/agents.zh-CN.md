@@ -2,11 +2,11 @@
 
 [English](agents.md) · [安装](install.zh-CN.md) · [Agent 通知](agent-notifications.zh-CN.md)
 
-MCP 随 v0.1.4 的 `nb1` 主程序提供，使用官方 Go MCP SDK，本机和跨机均可接入。灯由 daemon 控制。
+MCP 随 v0.1.5 的 `nb1` 主程序提供，使用官方 Go MCP SDK，本机和跨机均可接入。灯由 daemon 控制。
 
 如果这是一台新电脑，也可以把安装工作交给 AI：
 
-> 请参照 https://b1ug.github.io/nb1-guide/zh/getting-started 为本机平台安装 nb1 v0.1.4 并核对版本。如果已有 daemon 就沿用，否则为我选定的序列号启动服务。告诉我服务地址、设备序列号与连接状态，再做一次预览。等我要求播放时再点灯。
+> 请参照 https://b1ug.github.io/nb1-guide/zh/getting-started 为本机平台安装 nb1 v0.1.5 并核对版本。如果已有 daemon 就沿用，否则为我选定的序列号启动服务。告诉我服务地址、设备序列号与连接状态，再做一次预览。等我要求播放时再点灯。
 
 ## 配置 MCP
 
@@ -33,7 +33,17 @@ stdio 的 stdout 只传输 JSON-RPC。旧配置请将 `nb1-mcp` 改成 `nb1` 并
 
 ## 使用共同词汇
 
-十二个工具为 `list_devices`、`get_device_state`、`resolve_color`、`preview_light`、`run_light`、`get_job`、`cancel_job`、`list_colors`、`save_color`、`list_patterns`、`get_pattern` 与 `save_pattern`。[完整 schema 与示例](https://github.com/b1ug/nb1/blob/0a2199cab89621888782baa154522c37ad83b641/adapters/mcp/README.md)。
+运行 `tools/list` 查看 v0.1.5 提供的 16 个工具。
+
+| 用途 | 工具 |
+| --- | --- |
+| 检查设备和颜色 | `list_devices`、`get_device_state`、`resolve_color` |
+| 预览、播放与跟踪 Job | `preview_light`、`run_light`、`get_job`、`cancel_job` |
+| 管理本地内容库 | `list_colors`、`save_color`、`list_patterns`、`get_pattern`、`save_pattern` |
+| 查看播放决策 | `get_playback_status`、`list_playback_requests` |
+| 设置或清除临时覆盖 | `set_playback_override`、`clear_playback_override` |
+
+四个[播放策略工具](playback-policy.zh-CN.md#http-and-mcp)需要支持该功能的 daemon。临时覆盖影响它管理的所有设备。若更改结果不确定，请先用 `get_playback_status` 查询当前状态，再决定下一步。[MCP 客户端设置](install.zh-CN.md#connect-a-local-mcp-client)
 
 Preview 可选。直接调用工具也会校验并播放：
 
@@ -45,9 +55,9 @@ Preview 可选。直接调用工具也会校验并播放：
 
 ## 添加 Skill
 
-下载[可选的 v0.1.4 Skill ZIP](https://github.com/b1ug/nb1/releases/download/v0.1.4/blink1-control-v0.1.4.zip)，解压到新的 `blink1-control` 文件夹，完整复制到项目 `.agents/skills/`，保留 `SKILL.md`、`agents/`、`references/` 和 `LICENSE`。阅读其适用范围与触发方式。Skill 为既有连接提供指引，不安装软件、注册 MCP、启动服务或启用 hook。
+下载[可选的 v0.1.5 Skill ZIP](https://github.com/b1ug/nb1/releases/download/v0.1.5/blink1-control-v0.1.5.zip)，解压到新的 `blink1-control` 文件夹，完整复制到项目 `.agents/skills/`，保留 `SKILL.md`、`agents/`、`references/` 和 `LICENSE`。阅读其适用范围与触发方式。Skill 为既有连接提供指引，不安装软件、注册 MCP、启动服务或启用 hook。
 
-[核心 Agent 指引](https://github.com/b1ug/nb1/blob/0a2199cab89621888782baa154522c37ad83b641/docs/agent-guide.zh-CN.md) · [机器可读站点指引](/llms.txt)
+[安装配套 Skill](install.zh-CN.md#add-the-optional-skill) · [机器可读站点指引](/llms.txt)
 
 ## 可选通知
 

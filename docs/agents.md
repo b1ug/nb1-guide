@@ -2,11 +2,11 @@
 
 [简体中文](agents.zh-CN.md) · [Install](install.md) · [Agent notifications](agent-notifications.md)
 
-The v0.1.4 `nb1` executable includes the official Go MCP SDK. Local and remote clients share the same daemon, saved library and Jobs.
+The v0.1.5 `nb1` executable includes the official Go MCP SDK. Local and remote clients share the same daemon, saved library and Jobs.
 
 For an agent-assisted installation on a new computer, give your agent this request:
 
-> Use https://b1ug.github.io/nb1-guide/getting-started for this platform. Install v0.1.4, verify its version and reuse any existing daemon or start one for the serial I select. Report the endpoint, serials and connection states, then verify a preview. Leave playback for me to request.
+> Use https://b1ug.github.io/nb1-guide/getting-started for this platform. Install v0.1.5, verify its version and reuse any existing daemon or start one for the serial I select. Report the endpoint, serials and connection states, then verify a preview. Leave playback for me to request.
 
 ## Set up MCP
 
@@ -33,7 +33,17 @@ Stdio reserves stdout for JSON-RPC. To migrate an existing host configuration, r
 
 ## Use the shared vocabulary
 
-The twelve tools are `list_devices`, `get_device_state`, `resolve_color`, `preview_light`, `run_light`, `get_job`, `cancel_job`, `list_colors`, `save_color`, `list_patterns`, `get_pattern` and `save_pattern`. [Full tool schemas and examples](https://github.com/b1ug/nb1/blob/0a2199cab89621888782baa154522c37ad83b641/adapters/mcp/README.md).
+Use `tools/list` to check the 16 tools available in v0.1.5.
+
+| Purpose | Tools |
+| --- | --- |
+| Inspect devices and colors | `list_devices`, `get_device_state`, `resolve_color` |
+| Preview, play and track Jobs | `preview_light`, `run_light`, `get_job`, `cancel_job` |
+| Manage the local library | `list_colors`, `save_color`, `list_patterns`, `get_pattern`, `save_pattern` |
+| Review playback decisions | `get_playback_status`, `list_playback_requests` |
+| Set or remove a temporary override | `set_playback_override`, `clear_playback_override` |
+
+The four [playback policy tools](playback-policy.md#http-and-mcp) require a compatible daemon. An override affects every device it manages. If the outcome of a change is uncertain, read `get_playback_status` before deciding what to do. [MCP client setup](install.md#connect-a-local-mcp-client)
 
 Preview is optional. A direct tool call can validate and play:
 
@@ -45,9 +55,9 @@ Use a real serial from `list_devices`. Keep the returned ID and endpoint; accept
 
 ## Add the Skill
 
-Download [the optional v0.1.4 Skill ZIP](https://github.com/b1ug/nb1/releases/download/v0.1.4/blink1-control-v0.1.4.zip) and unpack it into a new `blink1-control` folder. Copy the complete folder to the project's `.agents/skills/`, retaining `SKILL.md`, `agents/`, `references/` and `LICENSE`. Read the installed Skill's scope and triggers. It supplies instructions for an existing connection; it does not install software, register MCP, start services or enable hooks.
+Download [the optional v0.1.5 Skill ZIP](https://github.com/b1ug/nb1/releases/download/v0.1.5/blink1-control-v0.1.5.zip) and unpack it into a new `blink1-control` folder. Copy the complete folder to the project's `.agents/skills/`, retaining `SKILL.md`, `agents/`, `references/` and `LICENSE`. Read the installed Skill's scope and triggers. It supplies instructions for an existing connection; it does not install software, register MCP, start services or enable hooks.
 
-[Canonical Agent guide](https://github.com/b1ug/nb1/blob/0a2199cab89621888782baa154522c37ad83b641/docs/agent-guide.md) · [Machine-readable site guide](/llms.txt)
+[Install the matching Skill](install.md#add-the-optional-skill) · [Machine-readable site guide](/llms.txt)
 
 ## Optional notifications
 

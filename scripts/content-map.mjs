@@ -1,6 +1,7 @@
-export const coreSource = '0a2199cab89621888782baa154522c37ad83b641';
+export const coreSource = '0ef505d63f43fe564a0011c7e4d1c81d84056d2d';
 export const topics = [
   ['getting-started', 'Get started', '入门'],
+  ['playback-policy', 'Quiet hours', '播放时段'],
   ['browser', 'Browser tools', '浏览器工具'],
   ['api-v1', 'API', 'API 参考'],
   ['device-flash-reset', 'Device Flash reset', '设备 Flash 重置'],

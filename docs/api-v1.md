@@ -1,10 +1,12 @@
 # API v1
 
-This reference describes nb1 v0.1.4. The API keeps English identifiers and protocol values. [简体中文](api-v1.zh-CN.md) · [Changelog](changelog.md).
+This reference describes nb1 v0.1.5. The API keeps English identifiers and protocol values. [简体中文](api-v1.zh-CN.md) · [Changelog](changelog.md).
 
-This page documents the daemon’s sequence-v1 HTTP contract and the matching `nb1 control` operations. `GET /` identifies the running executable and lists its live route profile; `api_version` identifies the wire contract, while `build.version` identifies the binary.
+This page describes the 26 HTTP operations in the daemon’s sequence-v1 API and the matching `nb1 control` operations. `GET /` identifies the running executable and lists its live route profile; `api_version` identifies the wire contract, while `build.version` identifies the binary.
 
-The [OpenAPI 3.1 contract](api-v1.openapi.json) describes the current HTTP operations, request and response schemas, constraints and software-fixture examples. The valid saved-color name `resolve` has a concrete PUT operation alongside POST color resolution.
+The [OpenAPI 3.1 contract](https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1.openapi.json) describes the current HTTP operations, request and response schemas, constraints and software-fixture examples. The valid saved-color name `resolve` has a concrete PUT operation alongside POST color resolution.
+
+The bundled schema retains `info.version: 1.0.0-dev` from the v0.1.5 source. Check `build.version` in `GET /` for the installed daemon version.
 
 ## User configuration
 
@@ -26,8 +28,15 @@ server:
 jobs:
   terminal_limit: 16384
   terminal_ttl: 30m
+playback:
+  mode: always
+  timezone: local
+  history_limit: 100
+  weekly: {}
 library_dir: ""
 ```
+
+The daemon reads `playback` at startup. The default `always` accepts new requests at all hours. See [playback policy](playback-policy.md) for `weekly`, `never`, temporary overrides and request history. Before rolling back to v0.1.4, [restore the previous profile](install.md#upgrade-and-rollback).
 
 `device` is an empty string or a quoted eight-hexadecimal-digit serial. `server.devices` is an explicit list of such strings. `jobs.terminal_limit` is a positive integer and `jobs.terminal_ttl` is a positive duration, such as `30m` or `1h`. These are defaults that users may change. An empty `library_dir` selects `library` under the same application root as the default profile, including the selected XDG root on macOS/Linux. A custom library path must be absolute.
 
@@ -180,6 +189,10 @@ These operations are the current runtime's API v1 route table. Success bodies ar
 | `PUT /v1/patterns/{id}` | Pattern ID in the path and exactly one of `action` or `sequence` in the body. | `title`: omitted or `""` means no title, replacing any previous title. | `200`, complete saved Pattern, for both create and replacement. Does not play. |
 | `GET /v1/triggers` | No body or query. | None. | `200`, sorted mapping records. An absent mapping file returns `[]`. |
 | `GET /v1/triggers/check` | No body or query. | None. | `200`, `{"items":[...]}` with saved Pattern and device binding diagnostics. An absent mapping file yields an empty `items` array. |
+| `GET /v1/playback` | No body or query. | None. | `200`, effective Playback Status, persistent mode, reason, evaluation time and optional temporary override. |
+| `GET /v1/playback/requests` | No body. | One `limit` from 1 to 10,000. Omission uses `playback.history_limit`. Valid values above the configured limit are clamped to it. | `200`, newest-first in-memory Playback policy decisions. |
+| `POST /v1/playback/override` | `mode`: `suppress` or `permit`; `duration_ms`: integer 1–2,592,000,000. No query parameters. | None. | `200`, updated Playback Status. The new override replaces any active override. |
+| `DELETE /v1/playback/override` | No body or query. | None. | `200`, Playback Status after clearing the override. |
 | `GET /v1/devices` | No body. | None. | `200`, configured device states, sorted by serial; `[]` when none are configured. Does not discover USB. |
 | `GET /v1/devices/{serial}` | Configured serial in the path; no body. | None. | `200`, one cached Device object. An unmatched serial returns `404`. |
 | `GET /v1/devices/{serial}/flash/reset-ticket` | Explicit eight-hex-digit serial. | No body or query. | `200`, one-use ticket. |
@@ -207,14 +220,18 @@ The optional Job field `policy` applies to Actions, Sequences, saved Patterns an
 
 For example, if A is playing and B and C are waiting, submitting D with `preempt` gives playback order D, B, C once A finishes its cleanup. A cancelled Job never resumes. An in-flight USB call can delay handover. A cleanup failure marks affected waiting Jobs failed. Use `GET /v1/jobs/{id}` for each outcome. Other serials have independent workers.
 
-Each device has room for eight waiting Jobs by default, including a waiting preemption. A full queue rejects new waiting Jobs. While a preemption is pending, a second preemption is rejected before it can affect playback. Use a stable ID to retry after a lost response. A matching replay never triggers a second interruption.
+A missed host frame deadline fails the current Job and stops further frame writes. The worker turns the light off and reads back its state. Waiting Jobs can continue after both operations succeed. I/O or cleanup failure takes the handle offline and fails affected waiting Jobs.
+
+Each device has room for eight waiting Jobs by default, including a waiting preemption. A full queue rejects new waiting Jobs. While a preemption is pending, a second preemption is rejected before it can affect playback. After a lost response, query the original Job ID on the same daemon. Do not automatically resubmit. Matching requests for a retained Job do not cause a second interruption.
 
 ```sh
 nb1 control run 20000001 notice.json --policy queue --id notice-1
 nb1 control emit build.failed --policy preempt --id build-42
 ```
 
-`--policy` is a daemon option. Direct USB execution has no shared Job queue. v0.1.4 accepts all three policies. Earlier v0.1.3 binaries accept requests only when `policy` is omitted.
+`--policy` is a daemon option. Direct USB execution has no shared Job queue. Omit the field with v0.1.3. Since v0.1.4 the daemon supports all three policies.
+
+In v0.1.5 the [playback schedule](playback-policy.md) applies to new Jobs under all three policies. A queued Job can start after the window closes.
 
 ### Preview and Job responses
 
@@ -279,6 +296,7 @@ An HTTP error is `{"error":{"code":"...","message":"..."}}`. Invalid Action comp
 | `413` | `body_too_large` | HTTP body exceeds 1 MiB. A smaller ColorInput or compiled-Pattern limit violation instead uses `400 invalid_request`. |
 | `415` | `json_required` | Missing, malformed or non-`application/json` Content-Type on a body-bearing operation. |
 | `422` | `unsupported_capability` | Submission needs capabilities absent from the device's cached profile. |
+| `423` | `playback_suppressed` | The persistent policy or a temporary override blocked playback. No Job or device command was created. Submit a new request only if still needed once playback is allowed. |
 | `429` | `library_capacity` | Library record count exceeds its limit, or adding a new color/Pattern would exceed capacity. Replacing an existing record at capacity is allowed. |
 | `501` | `flash_reset_unsupported` | The service does not implement Flash reset. A daemon predating this route returns `404 not_found`. |
 | `502` | `flash_staging_failed` | The `result` field contains the RAM progress. A failed RAM write may have changed the next row. The daemon did not send the Flash save command. |
@@ -327,11 +345,11 @@ Omitting `--binary` selects the current process's executable through the operati
 
 Service installation resolves devices and listen address from its flags and selected profile. It records the actual configuration file's absolute path when a file is selected, and stores device/listen values as explicit startup arguments. Those arguments keep the installed device selection and address stable when the profile is edited. macOS/Linux managed services also record the selected XDG root in their controlled startup environment, keeping the default library stable across login environments. Library and Job-cache settings are read from the profile on restart. Update the managed service configuration explicitly when changing its device list or listen address.
 
-Cross-platform `service render` still requires an explicit target `--binary` path. Windows service installation remains unsupported. Homebrew builds select the validated stable `opt/nb1/bin/nb1` entry by default; upgrading a package does not restart the running daemon. An explicit `--binary` path remains fixed and must stay installed. See the [package lifecycle](https://github.com/b1ug/nb1/blob/v0.1.4/packaging/homebrew/README.md#upgrades-and-service-paths) for the distinct upgrade and rollback contract.
+Cross-platform `service render` still requires an explicit target `--binary` path. Windows service installation remains unsupported. Homebrew builds select the validated stable `opt/nb1/bin/nb1` entry by default; upgrading a package does not restart the running daemon. An explicit `--binary` path remains fixed and must stay installed. See the [package lifecycle](https://github.com/b1ug/nb1/blob/v0.1.5/packaging/homebrew/README.md#upgrades-and-service-paths) for the distinct upgrade and rollback contract.
 
 ## Device execution scope
 
-The host Sequence compiler and scheduler are distinct from device-native RAM playback and persistent Flash. The release includes only the guarded built-in Flash preset reset on supported MK2 firmware. General DeviceSequence read, upload and autonomous RAM playback remain outside the v0.1.4 HTTP/CLI/MCP contract. [Device Flash reset](device-flash-reset.md)
+The host Sequence compiler and scheduler are distinct from device-native RAM playback and persistent Flash. The release includes only the guarded built-in Flash preset reset on supported MK2 firmware. General DeviceSequence read, upload and autonomous RAM playback remain outside the v0.1.5 HTTP/CLI/MCP contract. [Device Flash reset](device-flash-reset.md)
 
 ## Job IDs and deduplication
 

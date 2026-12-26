@@ -2,8 +2,18 @@
 
 [English](changelog.md) · [产品导览](overview.zh-CN.md)
 
-安装指南对应 nb1 v0.1.4。历史条目保留当时的验证日期与范围。[内容来源记录](/content-provenance.json)
+安装指南对应 nb1 v0.1.5。历史条目保留当时的验证日期与范围。[内容来源记录](/content-provenance.json)
 
+
+## v0.1.5 {#release-v015}
+
+[下载 v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5) · [五平台验证](https://github.com/b1ug/nb1/actions/runs/51392311651/attempts/4) · [升级与回退](install.zh-CN.md#upgrade-and-rollback)
+
+可为新播放请求[设置时段](playback-policy.zh-CN.md)或临时禁播。旧配置默认全天允许播放。禁播时，daemon 返回 `423 playback_suppressed`，不创建 Job，工作台会说明拒绝原因。之前已受理的 Job 仍可能播放。MCP 现有 16 个工具。
+
+帧超期后调度器立即停止继续写入。成功关灯并回读状态后，下一项排队任务可以继续。本版还改进了版本显示，并拒绝不完整的诊断响应。
+
+[源码提交 `0ef505d63f43`](https://github.com/b1ug/nb1/commit/0ef505d63f43fe564a0011c7e4d1c81d84056d2d)。原生包内含 CLI、daemon、MCP 和工作台。[Homebrew Tap](https://github.com/b1ug/homebrew-tap) 独立更新。
 
 ## v0.1.4 {#release-v014}
 

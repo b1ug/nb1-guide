@@ -20,6 +20,7 @@ Start with read-only diagnostics from the chosen CLI directory:
 | `control` cannot reach a daemon | Start `nb1 server --devices DEVICE_SERIAL` or explicitly choose `control --direct run`. No automatic startup or USB fallback occurs. |
 | No device appears | Check the cable and native access with `nb1 list`. `control devices` reads the daemon's configured cache, not a fresh USB scan. |
 | Several devices are configured | Choose a serial explicitly, or let the CLI choose the first cached-online device in serial order. For HTTP and MCP, see [Trigger and default-device routing](trigger-routing.md). |
+| `423 playback_suppressed` | Check `nb1 playback status` and the [schedule or override](playback-policy.md). The daemon created no Job. Submit a new request only when playback is allowed and you still want it. |
 | Workbench Play is unavailable | Read the readiness reason next to Play. Refresh or explicitly choose an online target; a missing target is kept rather than silently replaced. An unknown Job must be checked by its original ID, not replayed. |
 | Device is busy | Release its current controller, including a standalone WebHID page or extension. Do not delete a live ownership lock. |
 | Port is in use | Inspect the existing server, or select a new server `--listen` and matching client `--endpoint`. |
@@ -37,7 +38,7 @@ Device RGB is timestamped cached state, not an optical measurement. Job records 
 
 ## Released software and physical evidence
 
-v0.1.4 packages the CLI, daemon, MCP and embedded Workbench together for macOS 15+, Linux glibc 2.38+ and Windows x64. It adds per-device queue/preemption policies, a read-only API welcome at `/`, and guarded MK2 Flash preset reset. [Get v0.1.4](https://github.com/b1ug/nb1/releases/tag/v0.1.4) · [Five-platform release](https://github.com/b1ug/nb1/actions/runs/44899127748). Historical two-device Action/Sequence evidence remains under its original v0.1.3 record at [changelog](changelog.md#release-v013); it is not a new v0.1.4 optical qualification.
+nb1 v0.1.5 ships the CLI, daemon, MCP and embedded Workbench for macOS 15+, Linux with glibc 2.38+ and Windows x64. The [five-platform build](https://github.com/b1ug/nb1/actions/runs/51392311651/attempts/4) verified the extracted archives and the offline daemon. [Download v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5). The [earlier two-device checks](changelog.md#release-v013) cover the original v0.1.3 setups. Physical light output was not tested in the v0.1.5 run.
 
 The following table records verification for the earlier v0.1.2 release.
 

@@ -2,11 +2,13 @@
 
 [简体中文](overview.zh-CN.md)
 
-[nb1 v0.1.4](https://github.com/b1ug/nb1/releases/tag/v0.1.4) provides a CLI, an optional local daemon, an HTTP API and an embedded bilingual Nightlab workbench in one executable. Use a shared server or explicitly choose direct playback. The installer does not silently start a service, and clients do not silently fall back to USB.
+[nb1 v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5) provides a CLI, an optional local daemon, an HTTP API and an embedded bilingual Nightlab workbench in one executable. Use a shared server or explicitly choose direct playback. The installer does not silently start a service, and clients do not silently fall back to USB.
 
 ## Find your way
 
 Start with [installation](install.md) and [your first light](getting-started.md). Read [API fields and errors](api-v1.md), [shared terminology](api-v1-terminology.md), [MCP and the Skill](agents.md), optional [notifications](agent-notifications.md), and [support boundaries](support.md). The separate [browser tools](browser.md) retain their own candidate and device-permission lifecycle.
+
+[Quiet hours](playback-policy.md) apply to new daemon requests. Use `nb1 playback status` to check the current decision.
 
 ## Express intent or author each Step
 
