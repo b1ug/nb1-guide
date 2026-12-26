@@ -2,11 +2,13 @@
 
 [English](api-v1.md)
 
-本页对应 nb1 v0.1.4 的 HTTP API。程序返回的标识、错误及 JSON 字段保持英文。[变更记录](changelog.zh-CN.md)
+本页对应 nb1 v0.1.5 的 HTTP API。程序返回的标识、错误及 JSON 字段保持英文。[变更记录](changelog.zh-CN.md)
 
-本版有 22 个 HTTP 操作，覆盖设备控制、内容库、Trigger 路由、MK2 Flash 预设重置与诊断。内嵌工作台使用同一 daemon。
+本版有 26 个 HTTP 操作，覆盖播放时段、设备控制、内容库、Trigger 路由、MK2 Flash 预设重置与诊断。内嵌工作台使用同一 daemon。
 
-[OpenAPI 3.1 规范](https://github.com/b1ug/nb1/blob/0a2199cab89621888782baa154522c37ad83b641/docs/api-v1.openapi.json)描述当前 HTTP 操作、请求与响应 schema、约束和软件测试样例。`resolve` 是合法的本地颜色名，因此它有明确的 PUT 操作，与 POST 颜色解析操作并存。
+[OpenAPI 3.1 规范](https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1.openapi.json)描述当前 HTTP 操作、请求与响应 schema、约束和软件测试样例。`resolve` 是合法的本地颜色名，因此它有明确的 PUT 操作，与 POST 颜色解析操作并存。
+
+站内 schema 保留 v0.1.5 源码中的 `info.version: 1.0.0-dev`。请用 `GET /` 返回的 `build.version` 核对正在运行的 daemon 版本。
 
 ## 用户配置 {#user-configuration}
 
@@ -30,8 +32,15 @@ server:
 jobs:
   terminal_limit: 16384
   terminal_ttl: 30m
+playback:
+  mode: always
+  timezone: local
+  history_limit: 100
+  weekly: {}
 library_dir: ""
 ```
+
+daemon 在启动时读取 `playback`。默认模式 `always` 全天允许播放。[播放策略](playback-policy.zh-CN.md)介绍 `weekly`、`never`、临时覆盖和决策历史。回退到 v0.1.4 前需[恢复原配置](install.zh-CN.md#upgrade-and-rollback)。
 
 `device` 是空字符串，或用引号包住的八位十六进制序列号。`server.devices` 是由这类字符串组成的显式列表。`jobs.terminal_limit` 必须是正整数，`jobs.terminal_ttl` 必须是正时长，例如 `30m` 或 `1h`。这些默认值都可以由用户调整。`library_dir` 为空时，在默认配置文件所属的应用根目录下选择 `library`；在 macOS/Linux 上，这也包括选定的 XDG 根目录。自定义库路径必须是绝对路径。
 
@@ -129,7 +138,9 @@ nb1 control --endpoint http://127.0.0.1:5885 cancel j_7K3XJNY9ZM --wait
 
 `control run [SERIAL] FILE` 和 `control state [SERIAL]` 的设备选择优先级依次为：显式位置参数序列号、根命令 `--device`、`NB1_DEVICE`、配置文件 `device`。明确或首选的目标即使离线、缺失也会保留；提交失败或结果未知都不会改选其他设备。
 
-使用 `control run FILE --daemon-default` 可以显式委托 daemon 选择目标。HTTP 与 MCP 播放请求省略 `serial` 时也使用 daemon 路由。[设备选择及绑定顺序](trigger-routing.zh-CN.md)
+使用 `control run FILE --daemon-default` 可以委托 daemon 选择目标。位置参数中的序列号、`--device` 或 `NB1_DEVICE` 仍然优先。
+
+对于 HTTP 和 MCP 播放请求，daemon 优先使用请求中显式指定的 `serial`，其次是 Trigger 绑定的设备，再次是配置的默认设备。三者均未指定时，只有一台托管设备就选用它，否则返回 `400 target_required`。仅当隐式选中的默认设备不在托管列表中或已离线，且恰好有一台托管设备在线时，启用 `server.default_device_fallback: single_online` 才会改选这台在线设备。显式指定或绑定的目标不会回退，设备繁忙也不会改选。[设备选择及绑定顺序](trigger-routing.zh-CN.md)
 
 均未指定目标时，daemon 把缓存中的已配置设备按序列号的字节序升序排列，选择第一只 `connection: "online"` 的设备。没有在线设备时，选择第一只已配置序列号，使 `state` 显示该目标状态、`run` 返回该目标的真实错误。空列表报错；未知或缺失连接状态不算在线。存在活动 Job 不会把在线设备排除在选择之外。
 
@@ -178,6 +189,10 @@ nb1 control --endpoint http://127.0.0.1:5885 cancel j_7K3XJNY9ZM --wait
 | `GET /v1/triggers/check` | 无请求体或查询。 | 无。 | `200`，`{"items":[...]}` 按项记录 Pattern、设备绑定诊断。 |
 | `GET /v1/presence` | 无。 | 无。 | `200`，固定服务标识 `{"service":"nb1","api_version":"v1"}`。 |
 | `GET /v1/service-status` | 无。 | 无。 | `200`，返回 `service`、`api_version`、`health`，以及包含 `configured`、`online` 的 `devices` 对象。无法获取设备数时该字段为 `null`。 |
+| `GET /v1/playback` | 无请求体或查询参数。 | 无。 | `200`，当前状态、持久模式、判定原因与时间，可能含临时覆盖。 |
+| `GET /v1/playback/requests` | 无请求体。 | 可选单个 `limit`，范围为 1 至 10,000，默认值和实际上限均为 `playback.history_limit`。 | `200`，返回内存中的播放决策，最新在前。 |
+| `POST /v1/playback/override` | `mode` 为 `suppress` 或 `permit`，`duration_ms` 为 1 至 2,592,000,000 的整数。无查询参数。 | 无。 | `200`，新覆盖替换当前覆盖并返回更新后的状态。 |
+| `DELETE /v1/playback/override` | 无请求体或查询参数。 | 无。 | `200`，清除覆盖后的状态。 |
 | `GET /v1/devices` | 无请求体。 | 无。 | `200`，按序列号排序的已配置设备状态；没有配置设备时为 `[]`。不发现 USB。 |
 | `GET /v1/devices/{serial}` | 路径中的已配置序列号；无请求体。 | 无。 | `200`，一个缓存的 Device 对象。没有匹配序列号时返回 `404`。 |
 | `GET /v1/devices/{serial}/flash/reset-ticket` | 显式八位十六进制设备序列号；无请求体。 | 无。 | `200`，一次性 Flash 重置票据。 |
@@ -201,9 +216,13 @@ Job 的可选字段 `policy` 适用于 Action、Sequence、已保存 Pattern 与
 | `queue` | 加入该设备等待队尾，按受理顺序执行。 |
 | `preempt` | 请求活动 Job 取消并让新 Job 优先；已有等待项保持相对顺序。 |
 
+主机错过帧期限会使当前 Job 失败并停止继续写帧。随后 worker 请求关灯并回读状态，两项均成功后才继续排队任务。设备 I/O 或清理失败会使句柄离线，并使受影响的等待 Job 失败。
+
 每台设备默认最多有 8 个等待 Job。队列已满返回 `queue_full`；前次抢占清理仍在进行时，新的抢占返回 `preemption_pending`。抢占中的 USB 调用或清理可能延迟交接，失败时受影响的等待 Job 会失败。查询每个原始 Job ID，不会自动重播或改投其他设备。其他序列号使用独立调度器。
 
 CLI 使用 `--policy queue` 或 `--policy preempt`；MCP `run_light` 与 HTTP `POST /v1/jobs` 使用同名 `policy` 字段。直接 USB 模式没有共享 Job 队列。
+
+v0.1.5 的[播放时段](playback-policy.zh-CN.md)适用于三种策略下的新 Job。已排队的 Job 可能在允许时段结束后启动。
 
 ### Preview 与 Job 响应 {#preview-and-job-responses}
 
@@ -269,6 +288,7 @@ HTTP 错误采用 `{"error":{"code":"...","message":"..."}}`。Action 编译无�
 | `413` | `body_too_large` | HTTP 请求体超过 1 MiB。更小的 ColorInput 或编译后 Pattern 限制被违反时，使用 `400 invalid_request`。 |
 | `415` | `json_required` | 带请求体的操作缺少 Content-Type、格式错误，或不是 `application/json`。 |
 | `422` | `unsupported_capability` | 提交所需能力不在设备的缓存配置中。 |
+| `423` | `playback_suppressed` | 持久策略或临时覆盖禁止播放。未创建 Job 或下发设备命令。恢复允许后如仍需要播放，请主动发起新请求。 |
 | `429` | `library_capacity` | 库记录数量超过上限，或添加新颜色／Pattern 将超容量。已满时仍可替换已有记录。 |
 | `503` | `unavailable` | 运行时关闭／离线，服务不支持 Sequence 执行，请求上下文结束，或本地库不可用／不可读／不安全／被锁定。 |
 | `500` | `internal_error` | 意料之外的同步服务故障。记录响应与原标识符，再决定下一步。 |
@@ -308,7 +328,7 @@ nb1 service install --devices DEVICE_SERIAL --start
 
 服务安装从自身命令行参数与选定配置文件中解析设备和监听地址。若选择了配置文件，会记录其实际绝对路径，并把设备／监听值保存为显式启动参数。这些参数使已经安装的设备选择和地址不会因配置文件编辑而改变。macOS/Linux 托管服务还在受控启动环境中记录选定的 XDG 根目录，使默认库在不同登录环境下保持稳定。库与 Job 缓存设置会在重启时从配置读取。要改变设备列表或监听地址，应显式更新托管服务配置。
 
-跨平台 `service render` 仍要求明确的目标 `--binary` 路径。Windows 服务安装尚不支持。Homebrew 构建默认选择已校验的稳定 `opt/nb1/bin/nb1` 入口；升级包不会自动重启 daemon。显式 `--binary` 路径保持固定，必须保留对应程序。不同升级／回滚约定见[包生命周期](https://github.com/b1ug/nb1/blob/0a2199cab89621888782baa154522c37ad83b641/packaging/homebrew/README.md#upgrades-and-service-paths)。
+跨平台 `service render` 仍要求明确的目标 `--binary` 路径。Windows 服务安装尚不支持。Homebrew 构建默认选择已校验的稳定 `opt/nb1/bin/nb1` 入口；升级包不会自动重启 daemon。显式 `--binary` 路径保持固定，必须保留对应程序。不同升级／回滚约定见[包生命周期](https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/packaging/homebrew/README.md#upgrades-and-service-paths)。
 
 ## 设备执行范围 {#device-execution-scope}
 

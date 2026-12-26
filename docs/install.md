@@ -1,18 +1,18 @@
-# Install and use nb1 v0.1.4
+# Install and use nb1 v0.1.5
 
 [简体中文](install.zh-CN.md)
 
-The v0.1.4 platform executable contains the CLI, daemon, MCP and embedded debugger. Follow the steps below for that version. Available downloads are listed in [nb1 Releases](https://github.com/b1ug/nb1/releases).
+[nb1 v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5) includes the CLI, daemon, MCP and embedded Workbench in a single executable. Choose the archive that matches your system and CPU.
 
 ## Choose and verify a download
 
 | Computer | nb1 archive |
 | --- | --- |
-| Apple Silicon Mac | `nb1-v0.1.4-darwin-arm64.tar.gz` |
-| Intel Mac | `nb1-v0.1.4-darwin-amd64.tar.gz` |
-| Linux arm64 | `nb1-v0.1.4-linux-arm64.tar.gz` |
-| Linux amd64 | `nb1-v0.1.4-linux-amd64.tar.gz` |
-| Windows amd64 | `nb1-v0.1.4-windows-amd64.zip` |
+| Apple Silicon Mac | [`nb1-v0.1.5-darwin-arm64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-darwin-arm64.tar.gz) |
+| Intel Mac | [`nb1-v0.1.5-darwin-amd64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-darwin-amd64.tar.gz) |
+| Linux arm64 | [`nb1-v0.1.5-linux-arm64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-linux-arm64.tar.gz) |
+| Linux amd64 | [`nb1-v0.1.5-linux-amd64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-linux-amd64.tar.gz) |
+| Windows amd64 | [`nb1-v0.1.5-windows-amd64.zip`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-windows-amd64.zip) |
 
 The prebuilt executable requires macOS 15.0 or later on Mac and glibc 2.38 or later on Linux. The same requirements apply to `nb1 mcp`. The macOS downloads are not Developer ID notarized.
 
@@ -21,7 +21,7 @@ These binary requirements are separate from source compatibility and do not guar
 Download the selected archive, `release.json` and the global `SHA256SUMS` from the same release. Compare the archive's complete SHA-256 and exact filename with that manifest. For example, on an Apple Silicon Mac:
 
 ```sh
-shasum -a 256 nb1-v0.1.4-darwin-arm64.tar.gz
+shasum -a 256 nb1-v0.1.5-darwin-arm64.tar.gz
 ```
 
 Linux can use `sha256sum`; Windows PowerShell can use `Get-FileHash -Algorithm SHA256`. The global manifest also lists other platform archives, so checking every line requires downloading every listed file. Checksums detect inconsistency, not independent origin; obtain the archive and expected manifest from the trusted release page.
@@ -29,20 +29,20 @@ Linux can use `sha256sum`; Windows PowerShell can use `Get-FileHash -Algorithm S
 Unpack the CLI archive into its own new directory. The archive contains the executable, license notices, a short README, build identity and an inner checksum manifest. On macOS:
 
 ```sh
-mkdir nb1-v0.1.4
-tar -xzf nb1-v0.1.4-darwin-arm64.tar.gz -C nb1-v0.1.4
-cd nb1-v0.1.4
+mkdir nb1-v0.1.5
+tar -xzf nb1-v0.1.5-darwin-arm64.tar.gz -C nb1-v0.1.5
+cd nb1-v0.1.5
 shasum -a 256 -c SHA256SUMS
 ./nb1 version --json
 ```
 
 Use `tar -xzf` and `sha256sum -c` for a Linux tar archive. Extract the Windows ZIP into a new folder and run `nb1.exe`. Compare `build.json`, the release manifest and `version --json`; they describe the downloaded executable, not another already-running daemon. Keep this directory at a stable location if a service will use it.
 
-There are eight download assets: five platform archives, the optional `blink1-control-v0.1.4.zip`, `release.json` and `SHA256SUMS`.
+The five native archives share one [`SHA256SUMS`](https://github.com/b1ug/nb1/releases/download/v0.1.5/SHA256SUMS) file. The release also includes [`release.json`](https://github.com/b1ug/nb1/releases/download/v0.1.5/release.json) and the optional [`blink1-control-v0.1.5.zip`](https://github.com/b1ug/nb1/releases/download/v0.1.5/blink1-control-v0.1.5.zip).
 
 ## Install with Homebrew
 
-The public [b1ug tap](https://github.com/b1ug/homebrew-tap) installs the version currently published by that tap:
+The [b1ug tap](https://github.com/b1ug/homebrew-tap) has its own update schedule. Check the [Formula](https://github.com/b1ug/homebrew-tap/blob/main/Formula/nb1.rb) first. If you need v0.1.5 and it still lists an older version, use a verified archive above.
 
 ```sh
 brew tap b1ug/tap
@@ -123,6 +123,14 @@ To stop it while retaining login configuration, use `service stop`. To remove th
 
 For a manually unpacked upgrade, retain the old directory, verify and unpack the new version into a different directory, then explicitly uninstall the old managed service with `--stop` and install the chosen executable. Keep the same profile and device selection. Do not delete a directory still referenced by a service. For Homebrew, use `brew upgrade b1ug/tap/nb1`, then explicitly stop/start a managed daemon when ready. The default service binding follows the stable `opt/nb1/bin/nb1` entry; an explicit `--binary` remains fixed. Follow the [tap lifecycle instructions](https://github.com/b1ug/homebrew-tap#upgrade-and-remove). Services are managed with `nb1 service`, not `brew services`.
 
+## Upgrade and rollback
+
+Back up the executable, profile and pattern library. Keep the original profile for rollback. Stop the old daemon before starting its replacement and keep the CLI, MCP and daemon on the same version. Updating the Homebrew package alone leaves a running daemon in place.
+
+Start v0.1.5 with the existing profile. Check `nb1 version --json`, the daemon's `build.version` at `GET /` and `nb1 playback status`. Existing profiles allow playback at all hours. To enable [quiet hours](playback-policy.md), edit the profile and restart the daemon. A restart clears in-memory Jobs, overrides and decision history. Query any uncertain Job on the original daemon before stopping it.
+
+To return to v0.1.4, stop the new daemon, restore the old executable and profile, and check the library before starting the old daemon. v0.1.4 rejects a profile with a `playback` section.
+
 ## Configuration, MCP and the Skill
 
 `./nb1 config path`, `config init` and `config show` locate, create and inspect the selected profile without USB. The profile defaults to `~/.config/nb1/config.yaml` on macOS/Linux, following an absolute `XDG_CONFIG_HOME` when set; Windows uses its native application configuration directory. Local colors and Patterns stay on the computer, independent of device RAM or Flash.
@@ -145,6 +153,6 @@ For local authentication, add `--token-file PATH`. A client on another computer 
 
 ### Add the optional Skill
 
-Unpack `blink1-control-v0.1.4.zip` into a new `blink1-control` folder and copy that folder to the project's `.agents/skills/`. Keep `SKILL.md`, `agents/` and `references/` together. [Agent setup](agents.md)
+Unpack `blink1-control-v0.1.5.zip` into a new `blink1-control` folder and copy that folder to the project's `.agents/skills/`. Keep `SKILL.md`, `agents/` and `references/` together. [Agent setup](agents.md)
 
-The release provides the current Action/Sequence, Job and computer-side library contract. Use a named Trigger to play a saved Pattern. The daemon resolves an omitted serial using its configured default, or the sole managed device; multiple devices without a target or default return an actionable error. Each device has an independent scheduler with `reject` (default), `queue` and `preempt` policies. Editable multi-format directories and generic device-native Sequence upload/RAM playback remain planned. [Trigger configuration and target selection](trigger-routing.md) [Development candidate installation](https://github.com/b1ug/nb1/blob/v0.1.4/docs/candidate-install.md) documents CI suites marked `release:false`; those artifacts are not interchangeable with this tagged release contract.
+The release provides the current Action/Sequence, Job and computer-side library contract. Use a named Trigger to play a saved Pattern. The daemon uses an explicit `serial` first, then the Trigger’s device binding, then the configured default. If none applies, it selects the sole managed device or returns `400 target_required`. Each device has an independent scheduler with `reject` (default), `queue` and `preempt` policies. Editable multi-format directories and generic device-native Sequence upload/RAM playback remain planned. [Trigger configuration and target selection](trigger-routing.md) [Development candidate installation](https://github.com/b1ug/nb1/blob/v0.1.5/docs/candidate-install.md) documents CI suites marked `release:false`; those artifacts are not interchangeable with this tagged release contract.

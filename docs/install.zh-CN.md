@@ -1,18 +1,18 @@
-# 安装与使用 nb1 v0.1.4
+# 安装与使用 nb1 v0.1.5
 
 [English](install.md)
 
-v0.1.4 将 CLI、本机 daemon、MCP 与内嵌调试器打包为一个程序。下面是该版本的安装步骤。正式下载以 [nb1 Releases](https://github.com/b1ug/nb1/releases) 中列出的版本为准。
+[nb1 v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5) 将 CLI、本机 daemon、MCP 与内嵌工作台打包为一个程序。请根据操作系统与处理器选择下载包。
 
 ## 下载与核验
 
 | 电脑 | CLI 包 |
 | --- | --- |
-| Apple Silicon Mac | `nb1-v0.1.4-darwin-arm64.tar.gz` |
-| Intel Mac | `nb1-v0.1.4-darwin-amd64.tar.gz` |
-| Linux arm64 | `nb1-v0.1.4-linux-arm64.tar.gz` |
-| Linux amd64 | `nb1-v0.1.4-linux-amd64.tar.gz` |
-| Windows amd64 | `nb1-v0.1.4-windows-amd64.zip` |
+| Apple Silicon Mac | [`nb1-v0.1.5-darwin-arm64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-darwin-arm64.tar.gz) |
+| Intel Mac | [`nb1-v0.1.5-darwin-amd64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-darwin-amd64.tar.gz) |
+| Linux arm64 | [`nb1-v0.1.5-linux-arm64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-linux-arm64.tar.gz) |
+| Linux amd64 | [`nb1-v0.1.5-linux-amd64.tar.gz`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-linux-amd64.tar.gz) |
+| Windows amd64 | [`nb1-v0.1.5-windows-amd64.zip`](https://github.com/b1ug/nb1/releases/download/v0.1.5/nb1-v0.1.5-windows-amd64.zip) |
 
 预编译程序要求 macOS 15.0 及以上，或 Linux glibc 2.38 及以上。`nb1 mcp` 使用同一程序，系统要求相同。macOS 下载包未经过 Developer ID 公证。
 
@@ -21,7 +21,7 @@ v0.1.4 将 CLI、本机 daemon、MCP 与内嵌调试器打包为一个程序。�
 从同一 Release 下载所选包、`release.json` 和全局 `SHA256SUMS`，核对完整 SHA-256 与准确文件名。Apple Silicon Mac 示例：
 
 ```sh
-shasum -a 256 nb1-v0.1.4-darwin-arm64.tar.gz
+shasum -a 256 nb1-v0.1.5-darwin-arm64.tar.gz
 ```
 
 Linux 可用 `sha256sum`，Windows PowerShell 可用 `Get-FileHash -Algorithm SHA256`。全局清单还列着其他平台的包，仅下载一个平台时不要把其他文件缺失误判成当前包损坏。校验和检查内容一致性，不是独立签名；下载包和预期清单都应来自可信的 Release 页面。
@@ -29,20 +29,20 @@ Linux 可用 `sha256sum`，Windows PowerShell 可用 `Get-FileHash -Algorithm SH
 解压到独立的新目录，再检查包内清单。macOS 示例：
 
 ```sh
-mkdir nb1-v0.1.4
-tar -xzf nb1-v0.1.4-darwin-arm64.tar.gz -C nb1-v0.1.4
-cd nb1-v0.1.4
+mkdir nb1-v0.1.5
+tar -xzf nb1-v0.1.5-darwin-arm64.tar.gz -C nb1-v0.1.5
+cd nb1-v0.1.5
 shasum -a 256 -c SHA256SUMS
 ./nb1 version --json
 ```
 
 Linux tar 包用 `tar -xzf` 解压及 `sha256sum -c` 检查。Windows 解压 ZIP 后运行 `nb1.exe`。`build.json`、Release 清单和 `version --json` 应指向同一来源；它们描述下载的程序，不代表另一份已运行 daemon 的版本。若要注册服务，请把目录放在稳定位置。
 
-五个平台包共用一份校验清单。该版本共八项下载：五个平台包、可选的 `blink1-control-v0.1.4.zip`、`release.json` 和 `SHA256SUMS`。
+五个原生包共用一份 [`SHA256SUMS`](https://github.com/b1ug/nb1/releases/download/v0.1.5/SHA256SUMS)。另有 [`release.json`](https://github.com/b1ug/nb1/releases/download/v0.1.5/release.json) 和可选的 [`blink1-control-v0.1.5.zip`](https://github.com/b1ug/nb1/releases/download/v0.1.5/blink1-control-v0.1.5.zip)。
 
 ## 用 Homebrew 安装
 
-[公开 b1ug tap](https://github.com/b1ug/homebrew-tap) 安装该 tap 当前实际发布的版本：
+[b1ug Tap](https://github.com/b1ug/homebrew-tap) 独立更新。请先核对 [Formula](https://github.com/b1ug/homebrew-tap/blob/main/Formula/nb1.rb)。若仍为旧版且需要 v0.1.5，请使用上方已核验的下载包。
 
 ```sh
 brew tap b1ug/tap
@@ -117,6 +117,14 @@ install 安排以后登录时可能加载；未加 `--start` 不请求本次立�
 
 手动解压升级时，保留旧目录、核验并解压新版本，然后显式卸载旧托管服务并从新程序重新安装，使用相同 profile 和设备设置。不要删除服务仍引用的目录。Homebrew 用 `brew upgrade b1ug/tap/nb1` 升级，再在合适时显式停止／启动托管 daemon。默认服务绑定跟随稳定的 `opt/nb1/bin/nb1` 入口；显式 `--binary` 仍指向固定路径。操作见 [tap 生命周期说明](https://github.com/b1ug/homebrew-tap#upgrade-and-remove)。服务由 `nb1 service` 管理，不使用 `brew services`。
 
+## 升级与回退
+
+先备份程序、配置和内容库，保留原配置以便回退。启动替代服务前先停止旧 daemon，确保 CLI、MCP 与 daemon 版本一致。只升级 Homebrew 包不会替换正在运行的服务。
+
+先用原配置启动 v0.1.5，检查 `nb1 version --json`、`GET /` 返回的 `build.version` 及 `nb1 playback status`。旧配置默认全天允许播放。如需[设置禁播时段](playback-policy.zh-CN.md)，修改配置后重启 daemon。重启会清空内存中的 Job、临时覆盖与决策历史。若有结果未知的 Job，请在停机前向原 daemon 查询。
+
+回退到 v0.1.4 时，停止新版 daemon，恢复旧程序和原配置，确认内容库后再启动旧服务。v0.1.4 会拒绝含 `playback` 段的配置。
+
 ## 配置、MCP 与 Skill
 
 `./nb1 config path/init/show` 可以不访问 USB 地查看位置、创建模板与检查解析结果。Mac/Linux 默认 profile 为 `~/.config/nb1/config.yaml`，设置绝对 `XDG_CONFIG_HOME` 时跟随该根目录；Windows 使用原生应用配置目录。本机颜色和 Pattern 存在电脑上，不是设备 RAM／Flash。
@@ -139,6 +147,6 @@ install 安排以后登录时可能加载；未加 `--start` 不请求本次立�
 
 ### 安装可选的 Skill
 
-将 `blink1-control-v0.1.4.zip` 解压到新的 `blink1-control` 文件夹，再完整复制到项目的 `.agents/skills/` 下，保留 `SKILL.md`、`agents/` 与 `references/`。[Agent 指引](agents.zh-CN.md)
+将 `blink1-control-v0.1.5.zip` 解压到新的 `blink1-control` 文件夹，再完整复制到项目的 `.agents/skills/` 下，保留 `SKILL.md`、`agents/` 与 `references/`。[Agent 指引](agents.zh-CN.md)
 
-本版支持 Action、Sequence、Job 和电脑上的内容库。Trigger 可播放保存的 Pattern。省略序列号时，daemon 使用配置的默认设备；未配置默认设备且只管理一台设备时使用该设备；多台设备且没有可解析目标时会返回明确错误。每台设备有独立调度器，支持默认 `reject`、显式 `queue` 与 `preempt`。可编辑的多格式目录、通用设备端 Sequence 上传与 RAM 自主播放仍在后续规划中。[Trigger 配置与选灯规则](trigger-routing.zh-CN.md) [开发候选安装指南](https://github.com/b1ug/nb1/blob/v0.1.4/docs/candidate-install.zh-CN.md)记录 `release:false` 的 CI 套件；候选包不能替代正式 Release。
+本版支持 Action、Sequence、Job 和电脑上的内容库。Trigger 可播放保存的 Pattern。daemon 优先使用请求中显式指定的 `serial`，其次是 Trigger 绑定的设备，再次是配置的默认设备。三者均未指定时，只有一台托管设备就选用它，否则返回 `400 target_required`。每台设备有独立调度器，支持默认 `reject`、显式 `queue` 与 `preempt`。可编辑的多格式目录、通用设备端 Sequence 上传与 RAM 自主播放仍在后续规划中。[Trigger 配置与选灯规则](trigger-routing.zh-CN.md) [开发候选安装指南](https://github.com/b1ug/nb1/blob/v0.1.5/docs/candidate-install.zh-CN.md)记录 `release:false` 的 CI 套件；候选包不能替代正式 Release。

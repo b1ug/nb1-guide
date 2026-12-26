@@ -1,6 +1,8 @@
 # Trigger routing and default devices
 
-With nb1 v0.1.4, callers can name a Trigger and let the daemon select its configured lamp. Omit `serial` to use the configured default, or supply one to target a particular lamp. Each device has its own scheduler; playback defaults to reject, with optional queue and preempt policies.
+In nb1 v0.1.5, a Trigger identifies a saved Pattern and can bind it to a device. The daemon uses an explicit `serial` first, then the Trigger’s device binding, then the configured default. If none applies, it selects the sole managed device or returns `400 target_required`.
+
+Only a missing or offline default selected implicitly can use `server.default_device_fallback: single_online`, and only when exactly one managed device is online. An explicit or bound target never falls back. A busy device never redirects work.
 
 ## Choose the target
 
@@ -17,9 +19,9 @@ server:
 | --- | --- |
 | Request includes `serial` | Use that exact managed device. If unavailable, return an error for it. |
 | Trigger has a serial and the request omits one | Use the bound device. Report an error if the binding is unavailable. |
-| Request omits serial and has a configured default | Use that device. The default `error` policy reports a missing or offline default and keeps the daemon available for other requests. |
-| Configured default is missing or offline and `single_online` is enabled | Use the only other online managed device, if exactly one is online. The response records `target_source: "fallback"`. Zero or multiple candidates cause a rejection. |
-| No default or trigger binding | Select the sole managed device. With multiple managed devices return `400 target_required`. |
+| No explicit serial or Trigger binding, with a configured default | Use that device. The default `error` policy reports a missing or offline default and keeps the daemon available for other requests. |
+| Implicit default is missing or offline and `single_online` is enabled | Use the only other online managed device, if exactly one is online. The response records `target_source: "fallback"`. Zero or multiple candidates cause a rejection. |
+| No explicit serial, Trigger binding or configured default | Select the sole managed device. Otherwise return `400 target_required`. |
 | Selected device is busy or lacks capabilities | With `reject`, return `device_busy`; with `queue`, join this device’s waiting list; with `preempt`, clean up its active Job and run the new Job first. Capability errors still apply, and the selected serial never changes. |
 
 Omit `serial` to inherit routing. Empty and null values are invalid. Stop/start the daemon to change its startup profile. Routing does not add devices to its managed set. Explicit requests keep the v1 status and error contract. The Job always returns the accepted serial, which remains fixed through cancellation and replay.

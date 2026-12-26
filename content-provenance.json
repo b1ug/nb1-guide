@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "artifact_kind": "documentation-vitepress-source",
-  "recorded_on": "2026-11-19",
+  "recorded_on": "2026-12-25",
   "site_source": {
     "repository": "https://github.com/b1ug/nb1-guide",
     "files": [
@@ -82,13 +82,13 @@
       },
       {
         "path": "README.md",
-        "bytes": 8074,
-        "sha256": "86822c1a8719a112d55a33afc409746a58cdcfa6c38365752a82e6f37ff9865d"
+        "bytes": 8188,
+        "sha256": "6bb214095c86449f599e4e4432d39d1becf3969e81e86c7be31f7a3e1d53d46d"
       },
       {
         "path": "README.zh-CN.md",
-        "bytes": 7018,
-        "sha256": "e2d39e93c9cf70eb5794a5118c9e73dd21c298b420af12c9c81a64dbd390e38c"
+        "bytes": 7134,
+        "sha256": "ddf4b61314887c47154c53e99aed4fbbd69281b1378bb8ea6a2992f7768d0491"
       },
       {
         "path": "assets/nb1-icon.png",
@@ -112,13 +112,13 @@
       },
       {
         "path": "docs/agents.md",
-        "bytes": 4548,
-        "sha256": "3a5165f630d69196a0a97085701b4d7dad9dd150423c84843ca5cdcf9904676b"
+        "bytes": 5164,
+        "sha256": "8f1d41dd90753f686382e5c2bf15c2dcc7acd0e0618877262da6411177f24d80"
       },
       {
         "path": "docs/agents.zh-CN.md",
-        "bytes": 4362,
-        "sha256": "72341347bafbec07a98cf953ec151d5cbbae7b345086783569bcc614b91b400a"
+        "bytes": 4942,
+        "sha256": "939f06a82b10bdb085e3e23f72842f6217e6999229d5073f965f5222ec4e1116"
       },
       {
         "path": "docs/api-v1-terminology.md",
@@ -132,113 +132,123 @@
       },
       {
         "path": "docs/api-v1.md",
-        "bytes": 52046,
-        "sha256": "9b63314c988d3941fcede48d16fca35306afa594f29b513a45143d577e775731"
+        "bytes": 54201,
+        "sha256": "a438ecefc68cdb983f0d83012751f4202799c015a57c6c182ab683489c6dd2fa"
       },
       {
         "path": "docs/api-v1.zh-CN.md",
-        "bytes": 44492,
-        "sha256": "299084b16f4d178fad366cad445bab8c40d253f2cbcce861b8922bbec0122823"
+        "bytes": 46801,
+        "sha256": "1f11a6f790a9e0bf408134f4ce2a743beae64c654f9809348550082c461cf463"
       },
       {
         "path": "docs/architecture.md",
-        "bytes": 13261,
-        "sha256": "aa3702f03cb2e6a0a0e11589ea4ccc115604748ce92b17f4ef810db566110d9f"
+        "bytes": 13371,
+        "sha256": "00839a5405dda08b3cdd2cf50d9fda44731ee5245e58c5bc27e6c863abfab215"
       },
       {
         "path": "docs/architecture.zh-CN.md",
-        "bytes": 11695,
-        "sha256": "520cf46b03df0ecde275b4b15a12e691f66404fa64501a5a0ae1f3bef4f3ec7d"
+        "bytes": 11791,
+        "sha256": "be55af42b2709ebee6a127f762096fdf3d53dea2a835487f6b0ff5ddb026b868"
       },
       {
         "path": "docs/browser.md",
         "bytes": 7762,
-        "sha256": "cdc377022ea62ab8ca1e86a664738b9dd0974f42e9d69354f5c972d0544325c5"
+        "sha256": "2892c1c855786c0a9a1be6a9e50bf1ba0fa2dea2b39467cb94209aeba82e1dfc"
       },
       {
         "path": "docs/browser.zh-CN.md",
         "bytes": 6852,
-        "sha256": "4d9df846a36e62e719388a58b955ccac306f814dbc34d75dcdf0b0f2011d9677"
+        "sha256": "48b649b455291c97e42f5aed3dd84fd6c5c9f9a55458ae9813ce166f26746024"
       },
       {
         "path": "docs/changelog.md",
-        "bytes": 13406,
-        "sha256": "c923dd68e587bc7b03314a5c284a1c46b7e8efcc68e854f1fbfc0d40e6022946"
+        "bytes": 14475,
+        "sha256": "a68102a8347f9998a244f13d794a9ddc7ea5458cc609864f178958b7411e92ee"
       },
       {
         "path": "docs/changelog.zh-CN.md",
-        "bytes": 10234,
-        "sha256": "689d778fa48ecb60253c27ef2f0dd625a1f6fc33bda302b7e0f868858c269e7e"
+        "bytes": 11177,
+        "sha256": "290a018e98f99f8c89fc2960e07f77aef35eec68ad62cf3deb7550d7f75f02ef"
       },
       {
         "path": "docs/device-flash-reset.md",
         "bytes": 2225,
-        "sha256": "9fcb0699674860de6405f180a75e5d9cfbee9955a0c785f0ed6a9edfd12fd8f6"
+        "sha256": "875a81a39e046259dfa7627094c5e13eeb9afe0eae67ead20dea61fe04c3575f"
       },
       {
         "path": "docs/device-flash-reset.zh-CN.md",
         "bytes": 1944,
-        "sha256": "c9960f73e08714edbb160028c2d4de156e9280bc84beaae894d75c6e95d742e7"
+        "sha256": "5c0456331060d5373b6c7a1d05a7699ff8f074294b86050efac0a17613b122c8"
       },
       {
         "path": "docs/getting-started.md",
-        "bytes": 7309,
-        "sha256": "247d3f97a96da2a49a13aa57116459375e97d0f3adbec71758b5018b56bdcb77"
+        "bytes": 7985,
+        "sha256": "8d5091077f5c59001d4eb52aa899df75296f37ea274a330c989bcb4265aa4fbe"
       },
       {
         "path": "docs/getting-started.zh-CN.md",
-        "bytes": 7060,
-        "sha256": "ddf487faaae12ad928b551b3b9014217ebc45e4be29962d8c41e3e74e0dbaeeb"
+        "bytes": 7727,
+        "sha256": "720cde2a5f97bd19edb768c8f90ee1f0a1c9186d84f65c90940b3fc19894887b"
       },
       {
         "path": "docs/install.md",
-        "bytes": 13139,
-        "sha256": "ac965f6d3d522a83315aba2a2ce12a92a0b42934be34e0420490d80ea0a01afe"
+        "bytes": 14832,
+        "sha256": "3ceff7bc14781309e1acbb7128988603f299f197dfb5a621467078387cd6cdee"
       },
       {
         "path": "docs/install.zh-CN.md",
-        "bytes": 10496,
-        "sha256": "65a5fc05f376c83004b42c9bacbebb129e494e2bffffa8dbe953becc6e4d407f"
+        "bytes": 12002,
+        "sha256": "a1666bed092813898ced11a711a8581a0624eba677fab2b8cad763a1d42c7e52"
       },
       {
         "path": "docs/overview.md",
-        "bytes": 2458,
-        "sha256": "b2b5b74987c62f16303928a5f6d6a1585de26999742ff5bf01026bf2a3a53962"
+        "bytes": 2580,
+        "sha256": "5f2f0dd5023ba1d776edc1b635ef9e5d01b43b028aa29b4d5a12a0c82e7a2228"
       },
       {
         "path": "docs/overview.zh-CN.md",
-        "bytes": 2239,
-        "sha256": "e322e6a895abf87808757ee367320e09ac032c32c3e904a31043f26856062e70"
+        "bytes": 2360,
+        "sha256": "676c9aaf9b540ceadf31258ac664c5a381f06b341407f47909d0b5ff09713b08"
+      },
+      {
+        "path": "docs/playback-policy.md",
+        "bytes": 7238,
+        "sha256": "76950a9320a28ec8fe5582a430d798711483b15bddd6252bb6b5aa8e6d26cf36"
+      },
+      {
+        "path": "docs/playback-policy.zh-CN.md",
+        "bytes": 6954,
+        "sha256": "0928bc9c766480c0671479096786a5774859cb2438ddcc861fafb2543456f352"
       },
       {
         "path": "docs/remote-access.md",
-        "bytes": 6196,
-        "sha256": "6f262a89ccf8168fdfb474d50427bdbb44912927045bf72aaade858dd8018619"
+        "bytes": 6224,
+        "sha256": "4c3a8706e9334523702ba074f0f0ca6a605599d4ea4ae4aba032007caddf2736"
       },
       {
         "path": "docs/remote-access.zh-CN.md",
-        "bytes": 5868,
-        "sha256": "5aadae6d290bac5e414fbbf9f4dd70c03b5bf7deb51b801d4f68621da657b6ad"
+        "bytes": 5905,
+        "sha256": "5f6f87ef496c6e66c6266e4f2a30f51228c41c37fc2d4b5fc44ab08690daf3aa"
       },
       {
         "path": "docs/support.md",
-        "bytes": 6202,
-        "sha256": "c3a4185083c5141eb351b2ae29078c6a5230ba4fd7f97dc87ac6612aaa4a9aaf"
+        "bytes": 6341,
+        "sha256": "6958c8664f0d464357dc65d47c5f48b63587a3c7a81434561865c045e27f5a3e"
       },
       {
         "path": "docs/support.zh-CN.md",
-        "bytes": 5439,
-        "sha256": "df576bebbff610f53f825455d63b96f9e1c025a9cf3fbccb736cc9912ec098a3"
+        "bytes": 5522,
+        "sha256": "58d3ccf405d4e74d11620b435092325e4f95b1d379e747af8582e3dbf526f74c"
       },
       {
         "path": "docs/trigger-routing.md",
-        "bytes": 6384,
-        "sha256": "daa5edaf0e80516e780a8356de879e5c3a2096ac466d69b9d46988cc9917561b"
+        "bytes": 6643,
+        "sha256": "912d04b7477c7ff2338e1cf41ef10aa9abd1f35af8da20c1ec11c64d93823699"
       },
       {
         "path": "docs/trigger-routing.zh-CN.md",
-        "bytes": 5220,
-        "sha256": "a28a1fab3099d983928f7b6b39c81f17e988c5990439d66d4bab6dbcb3698ed4"
+        "bytes": 5585,
+        "sha256": "7cb3fa868bdc1a0448a089fb2862d05b54bcea6fd2f0217c5e30bcbcd6dcb5fb"
       },
       {
         "path": "package-lock.json",
@@ -252,13 +262,13 @@
       },
       {
         "path": "pages/index.md",
-        "bytes": 1961,
-        "sha256": "66fa79f19b16222c430658471e448543308f0410d4f7f11dde1af376b938f4f5"
+        "bytes": 2103,
+        "sha256": "51e52a7256802971627b410a7532ad99305d8e4bdfcc7e6282540f35e640d519"
       },
       {
         "path": "pages/zh/index.md",
-        "bytes": 1940,
-        "sha256": "3981438bd6c68e15fd81226958ced5bc8b01c19fd9f8490f60b666c3793baf35"
+        "bytes": 2079,
+        "sha256": "7150456b062050e321c3a0ec1f2f5810c38247467c2d1edeaaf898327c53d63a"
       },
       {
         "path": "public/LICENSE.txt",
@@ -267,8 +277,8 @@
       },
       {
         "path": "public/api-v1.openapi.json",
-        "bytes": 206523,
-        "sha256": "cf6683a6cd556a32e67930363e84f4bc31e01f370beae2d31e18b7a87d35493f"
+        "bytes": 224833,
+        "sha256": "4df577897e47f4e805c29766642a1d93611426ac219bd1e616d9d5ef2ba9ab1c"
       },
       {
         "path": "public/assets/fonts/Fredoka-OFL.txt",
@@ -312,8 +322,8 @@
       },
       {
         "path": "public/llms.txt",
-        "bytes": 2757,
-        "sha256": "3f07984a2975015f945f5a13ca2934154a333de9ff95e49bafe5cdf4abcaef4d"
+        "bytes": 3118,
+        "sha256": "4d6f97cbe753e0d2213f153f75fc39a0a586be0b6ec335c0df348100a6bbb494"
       },
       {
         "path": "public/nightlab/source-receipt.json",
@@ -367,8 +377,8 @@
       },
       {
         "path": "scripts/content-map.mjs",
-        "bytes": 1064,
-        "sha256": "e4ad95f87b85448ce702976e9868fe2a34abc77c117e6fabfa7df9a57b7cfa45"
+        "bytes": 1118,
+        "sha256": "ebceb274caced587effa6968b77d67935bdf8694733e3fb0b47149560a1dbac1"
       },
       {
         "path": "scripts/prepare-content.mjs",
@@ -389,7 +399,7 @@
     "seed_identity": "Source files are identified by their hashes below. The final clean repository commit is recorded separately in dist/site-build.json; no self-referential source commit is claimed."
   },
   "public_scope": {
-    "audience": "Users and agent developers of released nb1 v0.1.2; English default with Chinese translations.",
+    "audience": "Users and agent developers of released nb1 v0.1.5, with English and Simplified Chinese guides.",
     "publication_status": "public_documentation_source",
     "framework": "vitepress",
     "framework_version": "1.6.4",
@@ -399,100 +409,125 @@
   },
   "guide_source": {
     "repository": "https://github.com/b1ug/nb1",
-    "commit": "48895be5babc11d6f3b2a7ab16e316bd564e726e",
+    "commit": "0ef505d63f43fe564a0011c7e4d1c81d84056d2d",
     "files": [
       {
         "path": "README.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/README.md",
-        "bytes": 8672,
-        "sha256": "ea2c42cd61444df520665a3dda8dd933c46622b98f404500af641f8f0ab3d504"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/README.md",
+        "bytes": 9098,
+        "sha256": "52fe995a2c59606c1c03f49ebaf9a804e1c2d765f2bf87f4690f4b812a95f317"
       },
       {
         "path": "README.zh-CN.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/README.zh-CN.md",
-        "bytes": 6803,
-        "sha256": "1882e40b05d7f8d810fbac55fc3d1592c42e7f1c19377dd1534af6cb90069c46"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/README.zh-CN.md",
+        "bytes": 7588,
+        "sha256": "865ffbfe58f0d73207067d48bdff64771fcb27aaec98e3324bd2793ee355708b"
       },
       {
         "path": "docs/api-v1.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/api-v1.md",
-        "bytes": 42868,
-        "sha256": "756bec5cde1add0fcac2480e34d2761746ebee822c97057d692d4aa8487c69a8"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1.md",
+        "bytes": 53715,
+        "sha256": "8c84e849a7cff286b9675eab493908d94b7a3474ff9f08c591b6ccf160abd0b6"
       },
       {
         "path": "docs/api-v1-terminology.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/api-v1-terminology.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1-terminology.md",
         "bytes": 1731,
         "sha256": "a28d2d95018708a9fde3a04d1ef43c045aa0bcbd3e8e7c995436bf8a660a9445"
       },
       {
         "path": "docs/api-v1.openapi.json",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/api-v1.openapi.json",
-        "bytes": 175567,
-        "sha256": "bdd93a3a5d07011ee48726ce14bf65f00d8d4f89549eef054859cd755d6d4c0d"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1.openapi.json",
+        "bytes": 224833,
+        "sha256": "4df577897e47f4e805c29766642a1d93611426ac219bd1e616d9d5ef2ba9ab1c"
       },
       {
         "path": "docs/install.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/install.md",
-        "bytes": 12657,
-        "sha256": "dd26fbe387bc34b409e11366b7bfaa9ddf9f3d2b2e0a9ec100525a119745d1df"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/install.md",
+        "bytes": 14039,
+        "sha256": "7e67b7e5ad25e20d38e17e6be53c56146f2797dfeb7b87f415f6369b0b1d3fd4"
       },
       {
         "path": "docs/install.zh-CN.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/install.zh-CN.md",
-        "bytes": 9922,
-        "sha256": "2af54adf69ae0d3a7971df19c582f66360bbb5e6615a38c17901a9d4377eb664"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/install.zh-CN.md",
+        "bytes": 11353,
+        "sha256": "093704e45827b170296465dde8ae7f74a045a6f117da3fa3665c39a3a7dec261"
       },
       {
         "path": "docs/agent-guide.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/agent-guide.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/agent-guide.md",
         "bytes": 5445,
         "sha256": "4d836632536885693dee5037a71b918ac88e8a4f126650852b2f61fbf04f7429"
       },
       {
         "path": "docs/agent-guide.zh-CN.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/agent-guide.zh-CN.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/agent-guide.zh-CN.md",
         "bytes": 5079,
         "sha256": "4d92cb0df76ed9c4be76c3f9f52f0db024bc3c29a4edf7782495cf5c75361a66"
       },
       {
         "path": "adapters/mcp/README.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/adapters/mcp/README.md",
-        "bytes": 7808,
-        "sha256": "859e0e89f802a96e7e1eba01a6f9f2356fb5a99cb74b928412b6ca574b6b87f9"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/adapters/mcp/README.md",
+        "bytes": 9356,
+        "sha256": "174639e3adc78dae06559048a2d2a9840ce15288df20d4376fbdb60525cadc47"
       },
       {
         "path": "llms.txt",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/llms.txt",
-        "bytes": 4964,
-        "sha256": "0f824e2b6559c39aadecddc7be1fdb06dd8fe3fa509e221daadc508870eb272c"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/llms.txt",
+        "bytes": 5957,
+        "sha256": "820183f77516b19b2681f7873058c92981a492c4db413286a8e3d129d692eed6"
       },
       {
         "path": "docs/trigger-routing.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/trigger-routing.md",
-        "bytes": 5588,
-        "sha256": "d7703ed61206dcaace80d76627edec97611ccb04a8889d3a9f80620da9bece5a"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/trigger-routing.md",
+        "bytes": 5904,
+        "sha256": "735d2d07343950646a34f6acb0de3bdc8c29ab3f73cf6266aaeec8994619818c"
       },
       {
         "path": "docs/remote-access.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/remote-access.md",
-        "bytes": 6138,
-        "sha256": "0e7c4e0f0daf3ae94091b79d0ab8b4c3fcd039ac102aa12f9ae436e2e61aa249"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/remote-access.md",
+        "bytes": 6266,
+        "sha256": "f5e1ead2fbc1e8977fc4e9c2c1d6cd51c1a587943825ea634e2447c732486bbb"
       },
       {
         "path": "docs/remote-access.zh-CN.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/remote-access.zh-CN.md",
-        "bytes": 5831,
-        "sha256": "3fd439e1b050a110381aa781fbfcb506ac2d8a1286f88aae97394f8a6befd23d"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/remote-access.zh-CN.md",
+        "bytes": 5966,
+        "sha256": "db230397c536feec161e7b0af9d2635e7fb0913cf99eb896d6a2854f155d58de"
+      },
+      {
+        "path": "docs/playback-policy.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/playback-policy.md",
+        "bytes": 7268,
+        "sha256": "543e9d37ba09c5b035b777de6adc16ce7fc248487226809081bf03ecaf72c518"
+      },
+      {
+        "path": "docs/playback-policy.zh-CN.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/playback-policy.zh-CN.md",
+        "bytes": 6985,
+        "sha256": "02b6e4df6f2ff8d0b8b9cf2e148c9cd822bb3b5674f5f336a65c837b6e1c6051"
+      },
+      {
+        "path": "packaging/release/notes.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/packaging/release/notes.md",
+        "bytes": 2224,
+        "sha256": "fc1e56649d0c8d7c205d4ab7c053bf0d19024d9131a98c3d4b4ad0e46a89ec8b"
+      },
+      {
+        "path": "internal/webui/manifest.lock.json",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/internal/webui/manifest.lock.json",
+        "bytes": 202,
+        "sha256": "55996b9582cd09576d8ac3edd8cd940f8ea1adf02701200d8255220fbfd4a5a0"
       }
-    ]
+    ],
+    "adaptation": "These hashes identify the tagged source material. The bilingual site adapts the prose and links for the published release. Site file hashes are recorded separately."
   },
   "release": {
-    "tag": "v0.1.3",
-    "source": "48895be5babc11d6f3b2a7ab16e316bd564e726e",
-    "url": "https://github.com/b1ug/nb1/releases/tag/v0.1.3",
-    "published_at": "2026-11-19T21:18:57Z",
-    "manifest_sha256": "cc5d4e3506a75cb7035e897d704960c3325fc3fdfb63e818294e2eb71ddbf4b3",
+    "tag": "v0.1.5",
+    "source": "0ef505d63f43fe564a0011c7e4d1c81d84056d2d",
+    "url": "https://github.com/b1ug/nb1/releases/tag/v0.1.5",
+    "published_at": "2026-12-24T15:31:35Z",
+    "manifest_sha256": "7ae8067b34cbac16da65139ed307055435d20a79f99ae4e5173b177c4c124003",
     "native_targets": [
       "darwin-amd64",
       "darwin-arm64",
@@ -502,30 +537,30 @@
     ],
     "assets": 8,
     "scope": "Five native executables with embedded MCP and debugger, separate Skill ZIP, release manifest and checksums.",
-    "release_id": 451941688,
-    "tag_object": "7bc12c597bdb791611c20b4a694453c048a5b135"
+    "release_id": 496290463,
+    "tag_object": "c1cc4776636c58844d2a446dabdbf2feee8eabca"
   },
   "api_snapshot": {
     "repository": "https://github.com/b1ug/nb1",
-    "source_commit": "48895be5babc11d6f3b2a7ab16e316bd564e726e",
+    "source_commit": "0ef505d63f43fe564a0011c7e4d1c81d84056d2d",
     "files": [
       {
         "path": "docs/api-v1.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/api-v1.md",
-        "bytes": 42868,
-        "sha256": "756bec5cde1add0fcac2480e34d2761746ebee822c97057d692d4aa8487c69a8"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1.md",
+        "bytes": 53715,
+        "sha256": "8c84e849a7cff286b9675eab493908d94b7a3474ff9f08c591b6ccf160abd0b6"
       },
       {
         "path": "docs/api-v1-terminology.md",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/api-v1-terminology.md",
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1-terminology.md",
         "bytes": 1731,
         "sha256": "a28d2d95018708a9fde3a04d1ef43c045aa0bcbd3e8e7c995436bf8a660a9445"
       },
       {
         "path": "docs/api-v1.openapi.json",
-        "url": "https://github.com/b1ug/nb1/blob/48895be5babc11d6f3b2a7ab16e316bd564e726e/docs/api-v1.openapi.json",
-        "bytes": 175567,
-        "sha256": "bdd93a3a5d07011ee48726ce14bf65f00d8d4f89549eef054859cd755d6d4c0d"
+        "url": "https://github.com/b1ug/nb1/blob/0ef505d63f43fe564a0011c7e4d1c81d84056d2d/docs/api-v1.openapi.json",
+        "bytes": 224833,
+        "sha256": "4df577897e47f4e805c29766642a1d93611426ac219bd1e616d9d5ef2ba9ab1c"
       }
     ],
     "site_snapshot_transform": "Markdown links target guide routes or immutable core sources. English and Chinese document the same HTTP operations, identifiers and limits. The bundled OpenAPI file is byte-identical to the release source."
@@ -561,20 +596,22 @@
   "historical_evidence_policy": "Physical and notification observations retain their original dates/sources. This documentation build itself opens no hardware and is not a physical qualification.",
   "homebrew": {
     "repository": "https://github.com/b1ug/homebrew-tap",
-    "commit": "c2b2863c645594932302b5728f3c7274e6018ac6",
-    "version": "0.1.3",
+    "commit": "e0a1bb879cce1e734421c021a6718cc3b9bb44c9",
+    "version": "0.1.4",
     "formula_path": "Formula/nb1.rb",
-    "formula_sha256": "4609a81f3fcd7eabddaf9ab31acd826fb46f223b08ecac6ba655a201e7aad23f",
-    "source_commit": "48895be5babc11d6f3b2a7ab16e316bd564e726e",
-    "source_archive_url": "https://github.com/b1ug/nb1/archive/refs/tags/v0.1.3.tar.gz",
-    "source_archive_sha256": "08a1ce843c6db0db38e839b1550f37a33a12f1ddde66b04ab6b23c138094e502"
+    "formula_sha256": "78546e3ae2e25893140c4bf872cfa7b48838d9738dcb8dcfc5168e1667a2c48e",
+    "source_commit": "0a2199cab89621888782baa154522c37ad83b641",
+    "source_archive_url": "https://github.com/b1ug/nb1/archive/refs/tags/v0.1.4.tar.gz",
+    "source_archive_sha256": "afffbfe93df0c6d9490d3068fbfe2083deed36050c79c4ccf489c616861d07c3",
+    "snapshot_date": "2026-12-24",
+    "scope": "The tap is published independently. This dated snapshot does not indicate the current installable version."
   },
   "web_deliverables": {
     "embedded_workbench": {
       "repository": "https://github.com/b1ug/nb1-debugger",
-      "commit": "9dc2a9155354c6650b38a3355f3eebdb911f8320",
+      "commit": "0ee6d2ed3d90c645b9dd8b1bcd99c6ed4ba7c12a",
       "delivery": "Verified static bundle embedded in native nb1; same-origin daemon HTTP, no direct WebHID.",
-      "bundle_manifest_sha256": "6a042d282afa3d51e0e2d57e51ae5322c88188f7ad0e4ca3f30f8bd575b6d6d1"
+      "bundle_manifest_sha256": "75efb9fa33a0454738895bbc60fe103282e19adb9cf23f46da5323d125f2e0bd"
     },
     "browser_tools": {
       "repository": "https://github.com/b1ug/nb1-webhid",

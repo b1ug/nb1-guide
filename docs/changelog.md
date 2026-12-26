@@ -2,8 +2,18 @@
 
 [简体中文](changelog.zh-CN.md) · [Overview](overview.md)
 
-The installation guide covers nb1 v0.1.4. Earlier entries retain their original verification dates and scope. [Content provenance](/content-provenance.json)
+The installation guide covers nb1 v0.1.5. Earlier entries retain their original verification dates and scope. [Content provenance](/content-provenance.json)
 
+
+## v0.1.5 {#release-v015}
+
+[Download v0.1.5](https://github.com/b1ug/nb1/releases/tag/v0.1.5) · [Five-platform verification](https://github.com/b1ug/nb1/actions/runs/51392311651/attempts/4) · [Upgrade and rollback](install.md#upgrade-and-rollback)
+
+Use [quiet hours](playback-policy.md) to schedule new requests or pause them temporarily. Existing profiles allow playback at all hours. If a request is suppressed, the daemon returns `423 playback_suppressed` without creating a Job and the Workbench explains the refusal. Already accepted Jobs can still play. MCP now has 16 tools.
+
+The scheduler stops writing frames after a missed deadline. The next queued Job can run after a successful off command and readback. This release also improves version reporting and rejects incomplete diagnostic responses.
+
+Source [`0ef505d63f43`](https://github.com/b1ug/nb1/commit/0ef505d63f43fe564a0011c7e4d1c81d84056d2d). The native archives contain the CLI, daemon, MCP and Workbench. The [Homebrew tap](https://github.com/b1ug/homebrew-tap) follows a separate update schedule.
 
 ## v0.1.4 {#release-v014}
 

@@ -1,6 +1,6 @@
 # Device Flash reset
 
-nb1 v0.1.4 can replace the saved startup pattern on supported blink(1) MK2 devices. This operation targets persistent Flash; it is separate from the ordinary Off Action, which affects current playback only. “Reset” means choosing one of nb1’s built-in patterns, defaulting to `off`; it does not restore every factory setting.
+nb1 v0.1.5 can replace the saved startup pattern on supported blink(1) MK2 devices. This operation targets persistent Flash; it is separate from the ordinary Off Action, which affects current playback only. “Reset” means choosing one of nb1’s built-in patterns, defaulting to `off`; it does not restore every factory setting.
 
 ## Presets
 
