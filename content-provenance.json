@@ -112,13 +112,13 @@
       },
       {
         "path": "docs/agents.md",
-        "bytes": 4995,
-        "sha256": "1e0979a2d44694353972ac85a89d0f2c09442cc21ba62c950cb0aa3e738dd4e7"
+        "bytes": 5164,
+        "sha256": "8f1d41dd90753f686382e5c2bf15c2dcc7acd0e0618877262da6411177f24d80"
       },
       {
         "path": "docs/agents.zh-CN.md",
-        "bytes": 4806,
-        "sha256": "7ce5f89b004baacbf0449a6ba2747b358e586f03201f6411de1fe15ac0a0fe76"
+        "bytes": 4942,
+        "sha256": "939f06a82b10bdb085e3e23f72842f6217e6999229d5073f965f5222ec4e1116"
       },
       {
         "path": "docs/api-v1-terminology.md",
@@ -132,13 +132,13 @@
       },
       {
         "path": "docs/api-v1.md",
-        "bytes": 54070,
-        "sha256": "5141ca66d00f112b5cecd2d89748d4fc6ce8d0cbb863636ce8af0b8256bba58f"
+        "bytes": 54201,
+        "sha256": "a438ecefc68cdb983f0d83012751f4202799c015a57c6c182ab683489c6dd2fa"
       },
       {
         "path": "docs/api-v1.zh-CN.md",
-        "bytes": 46269,
-        "sha256": "fdfeb0198fb8bba7e13d9afc8e242576346e3259cedd99c3277f490debc43ab5"
+        "bytes": 46801,
+        "sha256": "1f11a6f790a9e0bf408134f4ce2a743beae64c654f9809348550082c461cf463"
       },
       {
         "path": "docs/architecture.md",
@@ -182,23 +182,23 @@
       },
       {
         "path": "docs/getting-started.md",
-        "bytes": 7665,
-        "sha256": "7bd585027050b7baae5418e25c294aa0af74f924d7d396f91dbd472375245e48"
+        "bytes": 7985,
+        "sha256": "8d5091077f5c59001d4eb52aa899df75296f37ea274a330c989bcb4265aa4fbe"
       },
       {
         "path": "docs/getting-started.zh-CN.md",
-        "bytes": 7395,
-        "sha256": "9ff425b4aa99814f3f22bc256631a5579de0c8f9044c6d670123ef8a281e18e0"
+        "bytes": 7727,
+        "sha256": "720cde2a5f97bd19edb768c8f90ee1f0a1c9186d84f65c90940b3fc19894887b"
       },
       {
         "path": "docs/install.md",
-        "bytes": 14805,
-        "sha256": "89f496e7c3a82f4fc43bd5b3c2b106fbf3d625a3e44121f6d9270cae75dd823a"
+        "bytes": 14832,
+        "sha256": "3ceff7bc14781309e1acbb7128988603f299f197dfb5a621467078387cd6cdee"
       },
       {
         "path": "docs/install.zh-CN.md",
-        "bytes": 11965,
-        "sha256": "04215d313c695aa85f581a1d23cac94ba6435240b18759ef7926730ef7f7552b"
+        "bytes": 12002,
+        "sha256": "a1666bed092813898ced11a711a8581a0624eba677fab2b8cad763a1d42c7e52"
       },
       {
         "path": "docs/overview.md",
@@ -242,13 +242,13 @@
       },
       {
         "path": "docs/trigger-routing.md",
-        "bytes": 6384,
-        "sha256": "cea0fb9cd6ca14487a2ef506907b264a43d542be8061db9f5a7df79090ad0182"
+        "bytes": 6643,
+        "sha256": "912d04b7477c7ff2338e1cf41ef10aa9abd1f35af8da20c1ec11c64d93823699"
       },
       {
         "path": "docs/trigger-routing.zh-CN.md",
-        "bytes": 5220,
-        "sha256": "7a953a0f0d3cbc64d7b7b5a81af114da2e5d3a1ed31da6727c301e0a8515eae5"
+        "bytes": 5585,
+        "sha256": "7cb3fa868bdc1a0448a089fb2862d05b54bcea6fd2f0217c5e30bcbcd6dcb5fb"
       },
       {
         "path": "package-lock.json",

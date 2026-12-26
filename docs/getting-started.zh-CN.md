@@ -22,9 +22,12 @@ nb1 version --json
 
 ```sh
 curl -fsS http://127.0.0.1:5885/healthz
+curl -fsS http://127.0.0.1:5885/
 ```
 
-返回 `"status":"ok"` 和 `"api_version":"v1"`，就可以复用已有服务。全新安装时，插上灯，运行 `nb1 list`，用查到的序列号替换下方的 `DEVICE_SERIAL`。有多盏灯时用英文逗号分隔各个序列号。
+`/healthz` 只报告 HTTP 健康状态和 API 版本。请查看 `GET /` 返回的 `build.version`，确认正在运行的 daemon 版本。如果不是 `v0.1.5`，请先[升级服务](install.zh-CN.md#upgrade-and-rollback)。启用本机鉴权后，访问 `GET /` 时需使用[配置的凭据](remote-access.zh-CN.md)。
+
+全新安装时，插上灯，运行 `nb1 list`，用查到的序列号替换下方的 `DEVICE_SERIAL`。有多盏灯时用英文逗号分隔各个序列号。
 
 ```sh
 nb1 server --devices DEVICE_SERIAL
@@ -38,7 +41,7 @@ nb1 server --devices DEVICE_SERIAL
 curl -fsS http://127.0.0.1:5885/v1/devices
 ```
 
-播放前可运行 `nb1 playback status`。若 daemon 返回 `423 playback_suppressed`，表示未创建 Job。请先[检查播放时段](playback-policy.zh-CN.md)，再决定是否发起新请求。
+播放前运行 `nb1 playback status`。如果 `status` 为 `suppressed`，请先[检查播放时段](playback-policy.zh-CN.md)。新提交的播放请求被策略拦截时，daemon 返回 HTTP `423` 和错误码 `playback_suppressed`，不会创建 Job。
 
 **用浏览器播放。** 打开 [5885 端口上的本地调试器](http://127.0.0.1:5885/demo/)，选中对应序列号，选择**脉冲**并点**播放**。**预览**会在屏幕上演示。要让两颗 LED 常亮不同颜色，可选**常亮 → 分色**，分别设置 **LED 1 · blink(1)** 和 **LED 2 · ThingM**。调试器共用 daemon 的连接。启用了本地 Token 鉴权时，请使用带凭据的 CLI 或 API。[接入设置](remote-access.zh-CN.md)
 

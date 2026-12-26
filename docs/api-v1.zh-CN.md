@@ -138,7 +138,9 @@ nb1 control --endpoint http://127.0.0.1:5885 cancel j_7K3XJNY9ZM --wait
 
 `control run [SERIAL] FILE` 和 `control state [SERIAL]` 的设备选择优先级依次为：显式位置参数序列号、根命令 `--device`、`NB1_DEVICE`、配置文件 `device`。明确或首选的目标即使离线、缺失也会保留；提交失败或结果未知都不会改选其他设备。
 
-使用 `control run FILE --daemon-default` 可以显式委托 daemon 选择目标。HTTP 与 MCP 播放请求省略 `serial` 时也使用 daemon 路由。[设备选择及绑定顺序](trigger-routing.zh-CN.md)
+使用 `control run FILE --daemon-default` 可以委托 daemon 选择目标。位置参数中的序列号、`--device` 或 `NB1_DEVICE` 仍然优先。
+
+对于 HTTP 和 MCP 播放请求，daemon 优先使用请求中显式指定的 `serial`，其次是 Trigger 绑定的设备，再次是配置的默认设备。三者均未指定时，只有一台托管设备就选用它，否则返回 `400 target_required`。仅当隐式选中的默认设备不在托管列表中或已离线，且恰好有一台托管设备在线时，启用 `server.default_device_fallback: single_online` 才会改选这台在线设备。显式指定或绑定的目标不会回退，设备繁忙也不会改选。[设备选择及绑定顺序](trigger-routing.zh-CN.md)
 
 均未指定目标时，daemon 把缓存中的已配置设备按序列号的字节序升序排列，选择第一只 `connection: "online"` 的设备。没有在线设备时，选择第一只已配置序列号，使 `state` 显示该目标状态、`run` 返回该目标的真实错误。空列表报错；未知或缺失连接状态不算在线。存在活动 Job 不会把在线设备排除在选择之外。
 

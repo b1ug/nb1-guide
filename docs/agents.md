@@ -10,7 +10,7 @@ For an agent-assisted installation on a new computer, give your agent this reque
 
 ## Set up MCP
 
-Follow [Your first light](getting-started.md) on the machine with blink(1). Once `/healthz` responds, **Codex CLI** can launch the local stdio adapter from the same `nb1` installation. If `nb1` is already registered, inspect it with `codex mcp get nb1` and keep its existing endpoint and authentication settings. For a new entry:
+Follow [Your first light](getting-started.md) on the machine with blink(1). After checking the running daemon’s version at `GET /`, **Codex CLI** can launch the local stdio adapter from the same `nb1` installation. If `nb1` is already registered, inspect it with `codex mcp get nb1` and keep its existing endpoint and authentication settings. For a new entry:
 
 ```sh
 codex mcp add nb1 -- nb1 mcp
@@ -51,7 +51,7 @@ Preview is optional. A direct tool call can validate and play:
 {"name":"run_light","arguments":{"serial":"20000001","action":{"kind":"breathe","color":"coral","cycles":3}}}
 ```
 
-Use a real serial from `list_devices`. Keep the returned ID and endpoint; acceptance is not completion. Query `get_job`, especially after a lost or uncertain response, and do not resubmit automatically. To run a saved Trigger, call `run_light` with `{"id":"turn-42","trigger":"build.done"}`. Omitting `serial` lets the daemon resolve the target from its configured default or sole managed device. Concurrent work for another serial can proceed. The default rejects competing work with `device_busy`; `run_light` also accepts `queue` or `preempt`. [Routing and cancellation](trigger-routing.md)
+Use a real serial from `list_devices`. Keep the returned ID and endpoint; acceptance is not completion. Query `get_job`, especially after a lost or uncertain response, and do not resubmit automatically. To run a saved Trigger, call `run_light` with `{"id":"turn-42","trigger":"build.done"}`. This example omits `serial`, so the Trigger’s binding takes priority over the configured default. If neither exists, the daemon needs exactly one managed device. Add `serial` to select a specific device even when the Trigger has a binding. Concurrent work for another serial can proceed. The default rejects competing work with `device_busy`; `run_light` also accepts `queue` or `preempt`. [Routing and cancellation](trigger-routing.md)
 
 ## Add the Skill
 

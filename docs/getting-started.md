@@ -22,9 +22,12 @@ On a machine already running nb1, check its address first. The default introduce
 
 ```sh
 curl -fsS http://127.0.0.1:5885/healthz
+curl -fsS http://127.0.0.1:5885/
 ```
 
-If the response contains `"status":"ok"` and `"api_version":"v1"`, use the running daemon. On a fresh install, plug in the light, run `nb1 list`, then replace `DEVICE_SERIAL` below with its serial. For several lights, pass their serials in one comma-separated list.
+The `/healthz` response confirms HTTP health and the API version. Check `build.version` at `GET /` for the running daemon’s version. If it differs from `v0.1.5`, [upgrade the daemon](install.md#upgrade-and-rollback) before continuing. If local authentication is enabled, use the [configured credentials](remote-access.md) for `GET /`.
+
+On a fresh install, plug in the light, run `nb1 list`, then replace `DEVICE_SERIAL` below with its serial. For several lights, pass their serials in one comma-separated list.
 
 ```sh
 nb1 server --devices DEVICE_SERIAL
@@ -38,7 +41,7 @@ In a second terminal, check the devices configured on this daemon. The light you
 curl -fsS http://127.0.0.1:5885/v1/devices
 ```
 
-Before playing, check `nb1 playback status`. If the daemon returns `423 playback_suppressed`, it has created no Job. [Check quiet hours](playback-policy.md) before making another request.
+Run `nb1 playback status` before playing. If `status` is `suppressed`, [check quiet hours](playback-policy.md). A new playback request blocked by the policy returns HTTP `423` with code `playback_suppressed` and creates no Job.
 
 **Play from the browser.** Open the [local debugger on port 5885](http://127.0.0.1:5885/demo/), select that serial, choose **Pulse**, then **Play**. **Preview** plays on screen. For two steady colors, choose **Solid → Separate colors** and set **LED 1 · blink(1)** and **LED 2 · ThingM**. This debugger uses the daemon's connection. If local token authentication is enabled, use the authenticated CLI or API. [Access settings](remote-access.md)
 

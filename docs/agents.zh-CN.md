@@ -10,7 +10,7 @@ MCP 随 v0.1.5 的 `nb1` 主程序提供，使用官方 Go MCP SDK，本机和�
 
 ## 配置 MCP
 
-先在插着灯的电脑上[完成首次启动](getting-started.zh-CN.md)。确认 `/healthz` 有回应后，**Codex CLI** 可以用同一个 `nb1` 程序启动本地 stdio 适配器。如果已经注册过 `nb1`，请用 `codex mcp get nb1` 检查并保留已有地址和鉴权设置。首次注册运行：
+先在插着灯的电脑上[完成首次启动](getting-started.zh-CN.md)。通过 `GET /` 确认运行中的 daemon 版本后，**Codex CLI** 可以用同一个 `nb1` 程序启动本地 stdio 适配器。如果已经注册过 `nb1`，请用 `codex mcp get nb1` 检查并保留已有地址和鉴权设置。首次注册运行：
 
 ```sh
 codex mcp add nb1 -- nb1 mcp
@@ -51,7 +51,7 @@ Preview 可选。直接调用工具也会校验并播放：
 {"name":"run_light","arguments":{"serial":"20000001","action":{"kind":"breathe","color":"coral","cycles":3}}}
 ```
 
-用 `list_devices` 的真实序列号替换示例。保留返回的 ID 与 endpoint；接受不等于完成。尤其在响应丢失或结果不确定时，用 `get_job` 查原任务，不自动重新提交。已配置的 Trigger 可用 `run_light` 和 `{"id":"turn-42","trigger":"build.done"}` 播放。省略 `serial` 时，daemon 会使用已配置的默认设备，或在只管理一台灯时选择该灯。不同序列号能独立执行。默认策略会对同设备竞争请求返回 `device_busy`；`run_light` 也可选择 `queue` 或 `preempt`。[选灯与取消](trigger-routing.zh-CN.md)
+用 `list_devices` 的真实序列号替换示例。保留返回的 ID 与 endpoint；接受不等于完成。尤其在响应丢失或结果不确定时，用 `get_job` 查原任务，不自动重新提交。已配置的 Trigger 可用 `run_light` 和 `{"id":"turn-42","trigger":"build.done"}` 播放。示例省略了 `serial`，因此 Trigger 绑定的设备优先于配置的默认设备。两者均未指定时，daemon 必须恰好只托管一台设备。如果显式指定 `serial`，该设备优先于 Trigger 绑定。不同序列号能独立执行。默认策略会对同设备竞争请求返回 `device_busy`；`run_light` 也可选择 `queue` 或 `preempt`。[选灯与取消](trigger-routing.zh-CN.md)
 
 ## 添加 Skill
 

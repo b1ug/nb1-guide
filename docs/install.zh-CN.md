@@ -149,4 +149,4 @@ install 安排以后登录时可能加载；未加 `--start` 不请求本次立�
 
 将 `blink1-control-v0.1.5.zip` 解压到新的 `blink1-control` 文件夹，再完整复制到项目的 `.agents/skills/` 下，保留 `SKILL.md`、`agents/` 与 `references/`。[Agent 指引](agents.zh-CN.md)
 
-本版支持 Action、Sequence、Job 和电脑上的内容库。Trigger 可播放保存的 Pattern。省略序列号时，daemon 使用配置的默认设备；未配置默认设备且只管理一台设备时使用该设备；多台设备且没有可解析目标时会返回明确错误。每台设备有独立调度器，支持默认 `reject`、显式 `queue` 与 `preempt`。可编辑的多格式目录、通用设备端 Sequence 上传与 RAM 自主播放仍在后续规划中。[Trigger 配置与选灯规则](trigger-routing.zh-CN.md) [开发候选安装指南](https://github.com/b1ug/nb1/blob/v0.1.5/docs/candidate-install.zh-CN.md)记录 `release:false` 的 CI 套件；候选包不能替代正式 Release。
+本版支持 Action、Sequence、Job 和电脑上的内容库。Trigger 可播放保存的 Pattern。daemon 优先使用请求中显式指定的 `serial`，其次是 Trigger 绑定的设备，再次是配置的默认设备。三者均未指定时，只有一台托管设备就选用它，否则返回 `400 target_required`。每台设备有独立调度器，支持默认 `reject`、显式 `queue` 与 `preempt`。可编辑的多格式目录、通用设备端 Sequence 上传与 RAM 自主播放仍在后续规划中。[Trigger 配置与选灯规则](trigger-routing.zh-CN.md) [开发候选安装指南](https://github.com/b1ug/nb1/blob/v0.1.5/docs/candidate-install.zh-CN.md)记录 `release:false` 的 CI 套件；候选包不能替代正式 Release。
